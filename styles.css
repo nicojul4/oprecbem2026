@@ -455,15 +455,6 @@ a {
   background: var(--bg-alt);
 }
 
-.mobile-link--btn {
-  background: var(--indigo-soft);
-  color: var(--indigo-dark);
-  border: 1px solid rgba(45, 67, 121, 0.12);
-  width: 100%;
-  cursor: pointer;
-  font-family: inherit;
-}
-
 .mobile-cta {
   width: 100%;
   margin-top: 0.4rem;
@@ -1724,167 +1715,6 @@ a {
 }
 
 /* ==========================================================================
-   Modals
-   ========================================================================== */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: rgba(7, 18, 40, 0.65);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.25rem;
-  animation: fadeIn 0.22s ease-out;
-}
-
-.modal-backdrop[hidden] {
-  display: none;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.modal-card {
-  background: var(--surface);
-  border-radius: 24px;
-  width: min(100%, 560px);
-  padding: 2.25rem;
-  position: relative;
-  box-shadow: var(--shadow-lg);
-  border: 1px solid var(--border);
-  animation: modalPop 0.26s cubic-bezier(0.2, 0.9, 0.3, 1);
-}
-
-@keyframes modalPop {
-  from { opacity: 0; transform: scale(0.96) translateY(8px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-.modal-close {
-  position: absolute;
-  top: 1.25rem;
-  right: 1.25rem;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--bg-alt);
-  border: none;
-  font-size: 1.35rem;
-  color: var(--text-muted);
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  line-height: 1;
-  transition: all var(--transition);
-}
-
-.modal-close:hover {
-  background: #e2e8f0;
-  color: var(--text-heading);
-}
-
-.modal-card__header-row {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
-}
-
-.modal-card__icon-badge {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  background: var(--indigo-soft);
-  color: var(--indigo);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.modal-card h3 {
-  margin: 0;
-  font-size: 1.25rem;
-}
-
-.modal-desc {
-  margin: 0.25rem 0 0;
-  font-size: 0.86rem;
-  color: var(--text-muted);
-}
-
-.modal-info-banner {
-  background: var(--indigo-soft);
-  border: 1px solid rgba(45, 67, 121, 0.12);
-  border-radius: 12px;
-  padding: 0.95rem 1.15rem;
-  margin-bottom: 1.35rem;
-  font-size: 0.86rem;
-}
-
-.modal-info-banner strong {
-  color: var(--indigo-dark);
-}
-
-.modal-info-banner p {
-  margin: 0.25rem 0 0;
-  color: var(--text-main);
-}
-
-.form-lookup-label {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--text-heading);
-  margin-bottom: 0.5rem;
-}
-
-.lookup-input-group {
-  display: flex;
-  gap: 0.65rem;
-  margin-bottom: 1rem;
-}
-
-.lookup-input-group input {
-  flex: 1;
-  padding: 0.75rem 1rem;
-  font-family: inherit;
-  font-size: 0.92rem;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  outline: none;
-  transition: border-color var(--transition);
-}
-
-.lookup-input-group input:focus {
-  border-color: var(--indigo);
-  box-shadow: 0 0 0 3px rgba(45, 67, 121, 0.12);
-}
-
-.status-result {
-  background: #f8fafc;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.15rem;
-  margin-bottom: 1.25rem;
-}
-
-.modal-footer-contact {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding-top: 1.15rem;
-  border-top: 1px solid var(--border);
-  font-size: 0.84rem;
-  color: var(--text-muted);
-}
-
-/* ==========================================================================
    Toast & Back to Top
    ========================================================================== */
 .toast {
@@ -1960,7 +1790,6 @@ a {
 
 @media (max-width: 780px) {
   .navbar__links,
-  .navbar__actions .btn--ghost-sm,
   .navbar__actions .btn--accent-pill {
     display: none;
   }

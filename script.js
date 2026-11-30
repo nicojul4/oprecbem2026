@@ -6,8 +6,6 @@
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "bem_pradita_2026_demo_status";
-
   /* ------------------------------------------------------------------------
      1. Stage Tips & Guidelines Data
      ------------------------------------------------------------------------ */
@@ -56,45 +54,6 @@
     toastTimeout = setTimeout(() => {
       toastEl.hidden = true;
     }, 3400);
-  }
-
-  function escapeHtml(text) {
-    const div = document.createElement("div");
-    div.textContent = text || "";
-    return div.innerHTML;
-  }
-
-  function getDemoSubmissions() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) return JSON.parse(raw);
-    } catch {
-      // Ignore storage error
-    }
-
-    // Default verified seed for testing the demo lookup
-    const seed = [
-      {
-        code: "KSC-2026-0001",
-        fullName: "Nadia Kusuma Wardhani",
-        nim: "2024010012",
-        faculty: "Fakultas Teknik & Desain",
-        major: "Sistem Informasi",
-        batch: "2024",
-        email: "nadia.kusuma@student.pradita.ac.id",
-        dept1: "Divisi Media Kreatif",
-        dept2: "Divisi Internal",
-        status: "Lolos Seleksi Administrasi (Jadwal Wawancara Dikirim)",
-        statusType: "success",
-      },
-    ];
-
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
-    } catch {
-      // Ignore
-    }
-    return seed;
   }
 
   /* ------------------------------------------------------------------------
@@ -284,117 +243,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. Status Modal & Verification Lookup
-     ------------------------------------------------------------------------ */
-  function openModal(id) {
-    const modal = document.getElementById(id);
-    if (!modal) return;
-    modal.hidden = false;
-    document.body.style.overflow = "hidden";
-    const closeBtn = modal.querySelector(".modal-close");
-    if (closeBtn) closeBtn.focus();
-  }
-
-  function closeModal(modal) {
-    if (!modal) return;
-    modal.hidden = true;
-    document.body.style.overflow = "";
-  }
-
-  function initModals() {
-    document.querySelectorAll("[data-close-modal]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const modal = document.getElementById(btn.dataset.closeModal);
-        closeModal(modal);
-      });
-    });
-
-    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
-      backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) closeModal(backdrop);
-      });
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        document.querySelectorAll(".modal-backdrop:not([hidden])").forEach((m) => closeModal(m));
-      }
-    });
-
-    // Modal Trigger Buttons
-    const openStatusBtns = [
-      document.getElementById("openStatusModalBtn"),
-      document.getElementById("openStatusModalMobileBtn"),
-    ];
-    openStatusBtns.forEach((btn) => {
-      if (btn) {
-        btn.addEventListener("click", () => openModal("statusModal"));
-      }
-    });
-
-    // Status Lookup Form
-    const statusLookupForm = document.getElementById("statusLookupForm");
-    const statusResultBox = document.getElementById("statusResultBox");
-    const statusQueryInput = document.getElementById("statusQueryInput");
-
-    if (statusLookupForm && statusResultBox && statusQueryInput) {
-      statusLookupForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const query = statusQueryInput.value.trim().toLowerCase();
-        if (!query) return;
-
-        const records = getDemoSubmissions();
-        const found = records.find(
-          (r) =>
-            r.code.toLowerCase() === query ||
-            r.nim.toLowerCase() === query ||
-            r.fullName.toLowerCase().includes(query)
-        );
-
-        statusResultBox.hidden = false;
-        if (!found) {
-          statusResultBox.innerHTML = `
-            <div style="display:flex; align-items:flex-start; gap:0.6rem;">
-              <div style="color:#d97706; font-size:1.1rem; line-height:1;">ℹ</div>
-              <div>
-                <strong style="color:#0f172a; display:block; font-size:0.92rem;">
-                  Berkas Sedang Diproses Panitia PSDM
-                </strong>
-                <p style="margin:0.25rem 0 0; color:#52637a; font-size:0.85rem; line-height:1.5;">
-                  Pendaftaran resmi via Google Form tercatat di sistem panitia. Verifikasi berkas administrasi diumumkan serentak pada <strong>15–17 Desember 2026</strong>.
-                </p>
-                <p style="margin:0.5rem 0 0; font-size:0.82rem; color:#64748b;">
-                  <em>Tip: Coba masukkan kode demo <code>KSC-2026-0001</code> untuk melihat tampilan status terverifikasi.</em>
-                </p>
-              </div>
-            </div>
-          `;
-          return;
-        }
-
-        statusResultBox.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.75rem;">
-            <div>
-              <strong style="font-size:0.98rem; color:#0f172a; display:block;">${escapeHtml(found.fullName)}</strong>
-              <small style="color:#64748b;">NIM: ${escapeHtml(found.nim)} &bull; ${escapeHtml(found.major)}</small>
-            </div>
-            <span style="font-size:0.75rem; font-weight:700; color:#047857; background:#ecfdf5; border:1px solid rgba(5,150,105,0.25); padding:0.28rem 0.65rem; border-radius:9999px;">
-              ${escapeHtml(found.status)}
-            </span>
-          </div>
-          <div style="font-size:0.85rem; color:#475569; border-top:1px dashed #e2e8f0; padding-top:0.6rem; display:grid; gap:0.25rem;">
-            <div><strong>Kode Registrasi:</strong> <code>${escapeHtml(found.code)}</code></div>
-            <div><strong>Pilihan 1:</strong> ${escapeHtml(found.dept1)}</div>
-            <div><strong>Pilihan 2:</strong> ${escapeHtml(found.dept2)}</div>
-            <div><strong>Fakultas:</strong> ${escapeHtml(found.faculty)}</div>
-          </div>
-        `;
-      });
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-     10. Google Form Iframe Loader
+     9. Google Form Iframe Loader
      ------------------------------------------------------------------------ */
   function initGoogleFormIframe() {
     const iframe = document.getElementById("gformIframe");
@@ -418,7 +267,6 @@
     initTimeline();
     initDepartmentActions();
     initAccordion();
-    initModals();
     initGoogleFormIframe();
   });
 })();
