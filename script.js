@@ -139,13 +139,23 @@
         const isOpen = !mobileDrawer.hidden;
         mobileDrawer.hidden = isOpen;
         navToggle.setAttribute("aria-expanded", String(!isOpen));
+        navToggle.classList.toggle("is-active", !isOpen);
       });
 
       mobileDrawer.querySelectorAll("a, button").forEach((el) => {
         el.addEventListener("click", () => {
           mobileDrawer.hidden = true;
           navToggle.setAttribute("aria-expanded", "false");
+          navToggle.classList.remove("is-active");
         });
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 780 && !mobileDrawer.hidden) {
+          mobileDrawer.hidden = true;
+          navToggle.setAttribute("aria-expanded", "false");
+          navToggle.classList.remove("is-active");
+        }
       });
     }
 
