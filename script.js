@@ -340,7 +340,10 @@
 
     document.querySelectorAll(".btn-pick-divisi").forEach((btn) => {
       btn.addEventListener("click", () => {
-        selectDepartmentForForm(btn.dataset.deptName);
+        const dept = btn.dataset.deptName;
+        if (dept) {
+          showToast(`Membuka Google Form (${dept})...`);
+        }
       });
     });
   }
