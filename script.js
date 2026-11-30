@@ -1,85 +1,38 @@
 /* ==========================================================================
-   Open Recruitment BEM 2026 — Kabinet Kausa Cipta
-   Interactive Logic (Pure Vanilla JavaScript)
+   Open Recruitment BEM Universitas Pradita 2026/2027 — Kabinet Kausa Cipta
+   Modern Interactive Logic (Vanilla JavaScript)
    ========================================================================== */
 
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "bem_oprec_2026_submissions";
+  const STORAGE_KEY = "bem_pradita_2026_demo_status";
 
   /* ------------------------------------------------------------------------
-     1. Master Data: 4 Divisi BEM Pradita University
+     1. Stage Tips & Guidelines Data
      ------------------------------------------------------------------------ */
-  const DEPARTMENTS = [
-    {
-      id: "internal",
-      badgeNumber: "DIVISI 01 • INTERNAL",
-      badgeClass: "divisi-badge--internal",
-      name: "Divisi Internal",
-      tagline: "Aktivitas, Kebersamaan & Pengembangan Internal Kampus",
-      shortDesc:
-        "Divisi Internal merupakan divisi yang berfokus pada aktivitas dan hubungan internal mahasiswa di lingkungan universitas. Divisi ini banyak terlibat dalam kegiatan yang mempertemukan mahasiswa, membangun kebersamaan, serta mendukung aktivitas dan pengembangan mahasiswa di lingkungan kampus.",
-    },
-    {
-      id: "sosmas",
-      badgeNumber: "DIVISI 02 • SOSMAS",
-      badgeClass: "divisi-badge--sosmas",
-      name: "Divisi Sosmas",
-      tagline: "Kegiatan Sosial, Kemanusiaan & Pengabdian Masyarakat",
-      shortDesc:
-        "Divisi Sosmas berfokus pada kegiatan sosial, kemanusiaan, kepedulian terhadap sesama, dan hubungan mahasiswa dengan masyarakat. Berbeda dengan Divisi Internal yang berfokus pada lingkungan kampus, Sosmas lebih menitikberatkan pada bagaimana mahasiswa bisa memberikan kontribusi positif kepada masyarakat.",
-    },
-    {
-      id: "eksternal",
-      badgeNumber: "DIVISI 03 • EKSTERNAL",
-      badgeClass: "divisi-badge--eksternal",
-      name: "Divisi Eksternal",
-      tagline: "Relasi Eksternal, Komunikasi & Kemitraan Luar Kampus",
-      shortDesc:
-        "Divisi Eksternal merupakan divisi yang berfokus pada hubungan BEM dengan pihak di luar lingkungan kampus. Secara umum, divisi ini berkaitan dengan membangun relasi, menjalin komunikasi dengan organisasi atau lembaga eksternal, serta menjalankan kegiatan yang memberikan dampak di luar lingkungan universitas.",
-    },
-    {
-      id: "medkre",
-      badgeNumber: "DIVISI 04 • MEDKRE",
-      badgeClass: "divisi-badge--medkre",
-      name: "Divisi Media Kreatif",
-      tagline: "Kreativitas, Penyajian Konten & Citra Organisasi",
-      shortDesc:
-        "Divisi Media Kreatif atau Medkre merupakan divisi yang berhubungan dengan pengembangan kreativitas dan penyampaian informasi melalui media. Berdasarkan nama divisinya, bidang ini dapat dipahami sebagai bagian yang mendukung komunikasi, penyajian konten, kreativitas, dan citra organisasi.",
-    },
-  ];
-
   const STAGE_TIPS = {
     1: {
       badge: "Tips Tahap 01 • Pendaftaran Online",
-      text: "Pastikan tautan Google Drive CV & KTM sudah diatur ke akses publik (Anyone with the link can view) dan tuliskan motivasi secara spesifik sesuai departemen yang dipilih.",
+      text: "Siapkan tautan folder Google Drive berisi CV kreatif & scan KTM/KRS aktif dengan hak akses publik (Anyone with the link can view) sebelum mengirimkan formulir.",
     },
     2: {
       badge: "Info Tahap 02 • Seleksi Administrasi",
-      text: "Panitia akan memverifikasi kelengkapan berkas dan esai motivasi dalam 3 hari kerja. Gunakan fitur 'Cek Status' di kanan atas untuk memantau status kelolosan administrasimu.",
+      text: "Tim PSDM BEM 2026 akan memverifikasi kesesuaian berkas, keaslian data, dan esai motivasi. Hasil verifikasi diumumkan pada 15–17 Desember 2026.",
     },
     3: {
       badge: "Persiapan Tahap 03 • Wawancara & FGD",
-      text: "Pelajari program kerja unggulan departemen pilihanmu dan siapkan gagasan solusi nyata. Saat FGD, utamakan kolaborasi tim dan argumentasi yang terstruktur.",
+      text: "Pelajari visi misi BEM Kabinet Kausa Cipta serta fokus divisi pilihanmu. Siapkan gagasan solutif dan tunjukkan komitmen kolaborasi saat sesi FGD.",
     },
     4: {
-      badge: "Info Tahap 04 • Pengumuman & Pelantikan",
-      text: "Kandidat terpilih akan dihubungi melalui WhatsApp resmi panitia serta diumumkan di portal ini dan Instagram @bem.kausacipta sebelum agenda Upgrading Kabinet.",
+      badge: "Info Tahap 04 • Pengumuman Resmi",
+      text: "Kandidat terpilih akan dihubungi melalui WhatsApp resmi panitia dan diumumkan di portal ini serta Instagram @bem.pradita sebelum agenda Welcoming & Upgrading.",
     },
   };
 
   /* ------------------------------------------------------------------------
-     2. DOM References
+     2. DOM Element References
      ------------------------------------------------------------------------ */
-  const deptGrid = document.getElementById("deptGrid");
-  const deptChoice1 = document.getElementById("deptChoice1");
-  const deptChoice2 = document.getElementById("deptChoice2");
-  const oprecForm = document.getElementById("oprecForm");
-  const formWrapper = document.querySelector(".form-wrapper");
-  const motivationInput = document.getElementById("motivation");
-  const motivationCounter = document.getElementById("motivationCounter");
-
   const navToggle = document.getElementById("navToggle");
   const mobileDrawer = document.getElementById("mobileDrawer");
   const navLinks = document.querySelectorAll(".nav-link");
@@ -107,61 +60,45 @@
 
   function escapeHtml(text) {
     const div = document.createElement("div");
-    div.textContent = text;
+    div.textContent = text || "";
     return div.innerHTML;
   }
 
-  function loadSubmissions() {
+  function getDemoSubmissions() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      const list = raw ? JSON.parse(raw) : [];
-      if (!Array.isArray(list) || list.length === 0) {
-        // Seed one demo entry so evaluators can test "Cek Status" immediately
-        const seed = [
-          {
-            code: "KSC-2026-0001",
-            fullName: "Nadia Kusuma Wardhani",
-            nim: "H1D025001",
-            faculty: "Fakultas Teknik",
-            major: "Informatika",
-            batch: "2025",
-            email: "nadia.kusuma@mhs.unsoed.ac.id",
-            whatsapp: "081234567890",
-            dept1: "Divisi Media Kreatif",
-            dept2: "Divisi Internal",
-            driveLink: "https://drive.google.com/drive/folders/demo",
-            status: "Menunggu Verifikasi Administrasi",
-            submittedAt: "2026-11-30T09:30:00+07:00",
-          },
-        ];
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
-        return seed;
-      }
-      return list;
+      if (raw) return JSON.parse(raw);
     } catch {
-      return [];
+      // Ignore storage error
     }
-  }
 
-  function saveSubmission(record) {
-    const existing = loadSubmissions();
-    existing.push(record);
+    // Default verified seed for testing the demo lookup
+    const seed = [
+      {
+        code: "KSC-2026-0001",
+        fullName: "Nadia Kusuma Wardhani",
+        nim: "2024010012",
+        faculty: "Fakultas Teknik & Desain",
+        major: "Sistem Informasi",
+        batch: "2024",
+        email: "nadia.kusuma@student.pradita.ac.id",
+        dept1: "Divisi Media Kreatif",
+        dept2: "Divisi Internal",
+        status: "Lolos Seleksi Administrasi (Jadwal Wawancara Dikirim)",
+        statusType: "success",
+      },
+    ];
+
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
     } catch {
-      // Ignore storage quota issues gracefully
+      // Ignore
     }
-  }
-
-  function generateRegistrationCode() {
-    const existing = loadSubmissions();
-    const nextNum = String(existing.length + 1).padStart(4, "0");
-    const randSuffix = Math.floor(10 + Math.random() * 89);
-    return `KSC-2026-${nextNum}${randSuffix}`.slice(0, 14);
+    return seed;
   }
 
   /* ------------------------------------------------------------------------
-     4. Countdown Timer (Wave 1 Closing)
+     4. Countdown Timer
      ------------------------------------------------------------------------ */
   function initCountdown() {
     const daysEl = document.getElementById("cdDays");
@@ -170,7 +107,7 @@
     const secondsEl = document.getElementById("cdSeconds");
     if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
 
-    // Target: December 14, 2026 23:59:59 WIB; fallback to +14 days if passed
+    // Target: 14 Desember 2026 23:59:59 WIB; fallback rolling 14 days
     let targetDate = new Date("2026-12-14T23:59:59+07:00").getTime();
     if (Date.now() > targetDate) {
       targetDate = Date.now() + 14 * 24 * 60 * 60 * 1000;
@@ -212,7 +149,7 @@
       });
     }
 
-    // Hero Divisi floating pills -> jump to division card & highlight
+    // Hero Floating Pills -> Smooth scroll to respective card
     document.querySelectorAll(".simfoni-pill").forEach((pill) => {
       pill.addEventListener("click", () => {
         const divisi = pill.dataset.divisi;
@@ -227,12 +164,12 @@
             deptSection.scrollIntoView({ behavior: "smooth" });
           }
         }
-        showToast(`Melihat ${pill.textContent.trim()}`);
+        showToast(`Melihat fokus ${pill.textContent.trim()}`);
       });
     });
 
-    // Scrollspy & Back-to-top visibility
-    const sectionIds = ["beranda", "alur-seleksi", "departemen", "faq"];
+    // Scrollspy & Back-to-Top Button
+    const sectionIds = ["beranda", "alur-seleksi", "departemen", "faq", "formulir"];
     const sections = sectionIds
       .map((id) => document.getElementById(id))
       .filter(Boolean);
@@ -247,10 +184,11 @@
 
         let currentId = "beranda";
         for (const sec of sections) {
-          if (scrollY >= sec.offsetTop - 160) {
+          if (scrollY >= sec.offsetTop - 140) {
             currentId = sec.id;
           }
         }
+
         navLinks.forEach((link) => {
           const href = link.getAttribute("href");
           link.classList.toggle("active", href === `#${currentId}`);
@@ -272,13 +210,18 @@
   function initTimeline() {
     stageCards.forEach((card) => {
       const activate = () => {
-        stageCards.forEach((c) => c.classList.remove("stage-card--active"));
+        stageCards.forEach((c) => {
+          c.classList.remove("stage-card--active");
+          c.setAttribute("aria-pressed", "false");
+        });
         card.classList.add("stage-card--active");
+        card.setAttribute("aria-pressed", "true");
+
         const stageNum = Number(card.dataset.stage);
         const info = STAGE_TIPS[stageNum];
         if (info && stageDetailBadge && stageDetailText) {
           stageDetailBadge.textContent = info.badge;
-          stageDetailText.textContent = info.text;
+          stageDetailText.innerHTML = info.text;
         }
       };
 
@@ -293,57 +236,13 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Departments Form Pre-fill & Selection Handlers
+     7. Department Cards Action
      ------------------------------------------------------------------------ */
-  function populateDepartmentSelects() {
-    if (!deptChoice1 || !deptChoice2) return;
-
-    deptChoice1.innerHTML = '<option value="">-- Pilih Departemen / Divisi 1 --</option>';
-    deptChoice2.innerHTML = '<option value="">-- Tidak Memilih / Opsional --</option>';
-
-    DEPARTMENTS.forEach((dept) => {
-      const opt1 = document.createElement("option");
-      opt1.value = dept.name;
-      opt1.textContent = dept.name;
-      deptChoice1.appendChild(opt1);
-
-      const opt2 = document.createElement("option");
-      opt2.value = dept.name;
-      opt2.textContent = dept.name;
-      deptChoice2.appendChild(opt2);
-    });
-  }
-
-  function selectDepartmentForForm(deptName) {
-    if (!deptChoice1) return;
-
-    deptChoice1.value = deptName;
-    if (deptChoice2 && deptChoice2.value === deptName) {
-      deptChoice2.value = "";
-    }
-
-    clearFieldError("deptChoice1");
-    showToast(`"${deptName}" dipilih sebagai Pilihan 1`);
-
-    const formSection = document.getElementById("formulir");
-    if (formSection) {
-      formSection.scrollIntoView({ behavior: "smooth" });
-    }
-    if (formWrapper) {
-      formWrapper.classList.add("is-highlighted");
-      setTimeout(() => formWrapper.classList.remove("is-highlighted"), 1600);
-    }
-  }
-
-  function initDepartments() {
-    populateDepartmentSelects();
-
+  function initDepartmentActions() {
     document.querySelectorAll(".btn-pick-divisi").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const dept = btn.dataset.deptName;
-        if (dept) {
-          showToast(`Membuka Google Form (${dept})...`);
-        }
+        const dept = btn.dataset.deptName || "Divisi";
+        showToast(`Membuka pendaftaran Google Form (${dept})...`);
       });
     });
   }
@@ -356,62 +255,63 @@
     items.forEach((item) => {
       const trigger = item.querySelector(".accordion-trigger");
       if (!trigger) return;
+
       trigger.addEventListener("click", () => {
-        const willOpen = !item.classList.contains("is-open");
+        const isOpen = item.classList.contains("is-open");
+        // Close others for clean focus
         items.forEach((other) => {
-          other.classList.remove("is-open");
-          const btn = other.querySelector(".accordion-trigger");
-          if (btn) btn.setAttribute("aria-expanded", "false");
+          if (other !== item) {
+            other.classList.remove("is-open");
+            const otherBtn = other.querySelector(".accordion-trigger");
+            if (otherBtn) otherBtn.setAttribute("aria-expanded", "false");
+          }
         });
-        if (willOpen) {
-          item.classList.add("is-open");
-          trigger.setAttribute("aria-expanded", "true");
-        }
+
+        item.classList.toggle("is-open", !isOpen);
+        trigger.setAttribute("aria-expanded", String(!isOpen));
       });
     });
   }
 
   /* ------------------------------------------------------------------------
-     9. Modals Management
+     9. Status Modal & Verification Lookup
      ------------------------------------------------------------------------ */
-  function openModal(modalId) {
-    const modal = document.getElementById(modalId);
+  function openModal(id) {
+    const modal = document.getElementById(id);
     if (!modal) return;
     modal.hidden = false;
     document.body.style.overflow = "hidden";
+    const closeBtn = modal.querySelector(".modal-close");
+    if (closeBtn) closeBtn.focus();
   }
 
-  function closeModal(modalId) {
-    const modal = document.getElementById(modalId);
+  function closeModal(modal) {
     if (!modal) return;
     modal.hidden = true;
-    const anyOpen = document.querySelector(".modal-backdrop:not([hidden])");
-    if (!anyOpen) {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = "";
   }
 
   function initModals() {
     document.querySelectorAll("[data-close-modal]").forEach((btn) => {
-      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+      btn.addEventListener("click", () => {
+        const modal = document.getElementById(btn.dataset.closeModal);
+        closeModal(modal);
+      });
     });
 
     document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
       backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) {
-          closeModal(backdrop.id);
-        }
+        if (e.target === backdrop) closeModal(backdrop);
       });
     });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        document.querySelectorAll(".modal-backdrop:not([hidden])").forEach((m) => {
-          closeModal(m.id);
-        });
+        document.querySelectorAll(".modal-backdrop:not([hidden])").forEach((m) => closeModal(m));
       }
     });
 
+    // Modal Trigger Buttons
     const openStatusBtns = [
       document.getElementById("openStatusModalBtn"),
       document.getElementById("openStatusModalMobileBtn"),
@@ -422,40 +322,61 @@
       }
     });
 
-    // Status lookup handler
+    // Status Lookup Form
     const statusLookupForm = document.getElementById("statusLookupForm");
     const statusResultBox = document.getElementById("statusResultBox");
-    if (statusLookupForm && statusResultBox) {
+    const statusQueryInput = document.getElementById("statusQueryInput");
+
+    if (statusLookupForm && statusResultBox && statusQueryInput) {
       statusLookupForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const query = document.getElementById("statusQueryInput").value.trim().toLowerCase();
-        const records = loadSubmissions();
+        const query = statusQueryInput.value.trim().toLowerCase();
+        if (!query) return;
+
+        const records = getDemoSubmissions();
         const found = records.find(
           (r) =>
             r.code.toLowerCase() === query ||
-            r.nim.toLowerCase() === query
+            r.nim.toLowerCase() === query ||
+            r.fullName.toLowerCase().includes(query)
         );
 
         statusResultBox.hidden = false;
         if (!found) {
           statusResultBox.innerHTML = `
-            <strong>Data tidak ditemukan</strong>
-            <p style="margin:0.35rem 0 0; color:#64748b;">
-              Pastikan NIM atau Kode Registrasi (misal <code>KSC-2026-0001</code>) ditulis dengan benar.
-            </p>
+            <div style="display:flex; align-items:flex-start; gap:0.6rem;">
+              <div style="color:#d97706; font-size:1.1rem; line-height:1;">ℹ</div>
+              <div>
+                <strong style="color:#0f172a; display:block; font-size:0.92rem;">
+                  Berkas Sedang Diproses Panitia PSDM
+                </strong>
+                <p style="margin:0.25rem 0 0; color:#52637a; font-size:0.85rem; line-height:1.5;">
+                  Pendaftaran resmi via Google Form tercatat di sistem panitia. Verifikasi berkas administrasi diumumkan serentak pada <strong>15–17 Desember 2026</strong>.
+                </p>
+                <p style="margin:0.5rem 0 0; font-size:0.82rem; color:#64748b;">
+                  <em>Tip: Coba masukkan kode demo <code>KSC-2026-0001</code> untuk melihat tampilan status terverifikasi.</em>
+                </p>
+              </div>
+            </div>
           `;
           return;
         }
 
         statusResultBox.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.6rem;">
-            <strong>${escapeHtml(found.fullName)} (${escapeHtml(found.nim)})</strong>
-            <span class="quota-pill">${escapeHtml(found.status)}</span>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.75rem;">
+            <div>
+              <strong style="font-size:0.98rem; color:#0f172a; display:block;">${escapeHtml(found.fullName)}</strong>
+              <small style="color:#64748b;">NIM: ${escapeHtml(found.nim)} &bull; ${escapeHtml(found.major)}</small>
+            </div>
+            <span style="font-size:0.75rem; font-weight:700; color:#047857; background:#ecfdf5; border:1px solid rgba(5,150,105,0.25); padding:0.28rem 0.65rem; border-radius:9999px;">
+              ${escapeHtml(found.status)}
+            </span>
           </div>
-          <div style="font-size:0.85rem; color:#475569;">
-            <div><strong>Kode:</strong> ${escapeHtml(found.code)}</div>
+          <div style="font-size:0.85rem; color:#475569; border-top:1px dashed #e2e8f0; padding-top:0.6rem; display:grid; gap:0.25rem;">
+            <div><strong>Kode Registrasi:</strong> <code>${escapeHtml(found.code)}</code></div>
             <div><strong>Pilihan 1:</strong> ${escapeHtml(found.dept1)}</div>
-            <div><strong>Pilihan 2:</strong> ${escapeHtml(found.dept2 || "-")}</div>
+            <div><strong>Pilihan 2:</strong> ${escapeHtml(found.dept2)}</div>
+            <div><strong>Fakultas:</strong> ${escapeHtml(found.faculty)}</div>
           </div>
         `;
       });
@@ -463,191 +384,31 @@
   }
 
   /* ------------------------------------------------------------------------
-     10. Registration Form Validation & Submission
+     10. Google Form Iframe Loader
      ------------------------------------------------------------------------ */
-  function setFieldError(fieldId, message) {
-    const errEl = document.getElementById(`err-${fieldId}`);
-    const inputEl = document.getElementById(fieldId);
-    if (errEl) errEl.textContent = message;
-    if (inputEl) {
-      const container = inputEl.closest(".form-field");
-      if (container) container.classList.add("has-error");
-    }
-  }
+  function initGoogleFormIframe() {
+    const iframe = document.getElementById("gformIframe");
+    const skeleton = document.getElementById("gformSkeleton");
+    if (!iframe || !skeleton) return;
 
-  function clearFieldError(fieldId) {
-    const errEl = document.getElementById(`err-${fieldId}`);
-    const inputEl = document.getElementById(fieldId);
-    if (errEl) errEl.textContent = "";
-    if (inputEl) {
-      const container = inputEl.closest(".form-field");
-      if (container) container.classList.remove("has-error");
-    }
-  }
-
-  function showReceiptModal(record) {
-    document.getElementById("receiptCode").textContent = record.code;
-    const summaryEl = document.getElementById("receiptSummary");
-    summaryEl.innerHTML = `
-      <dt>Nama Lengkap</dt><dd>${escapeHtml(record.fullName)}</dd>
-      <dt>NIM</dt><dd>${escapeHtml(record.nim)}</dd>
-      <dt>Fakultas / Prodi</dt><dd>${escapeHtml(record.faculty)} — ${escapeHtml(record.major)} (${escapeHtml(record.batch)})</dd>
-      <dt>Email / WhatsApp</dt><dd>${escapeHtml(record.email)} / ${escapeHtml(record.whatsapp)}</dd>
-      <dt>Pilihan Departemen 1</dt><dd>${escapeHtml(record.dept1)}</dd>
-      <dt>Pilihan Departemen 2</dt><dd>${escapeHtml(record.dept2 || "Tidak memilih")}</dd>
-      <dt>Status</dt><dd>${escapeHtml(record.status)}</dd>
-    `;
-
-    const copyBtn = document.getElementById("copyReceiptCodeBtn");
-    copyBtn.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(record.code);
-        showToast(`Kode ${record.code} berhasil disalin`);
-      } catch {
-        showToast(`Kode registrasi: ${record.code}`);
-      }
-    };
-
-    const printBtn = document.getElementById("printReceiptBtn");
-    printBtn.onclick = () => window.print();
-
-    openModal("receiptModal");
-  }
-
-  function initForm() {
-    if (!oprecForm) return;
-
-    if (motivationInput && motivationCounter) {
-      motivationInput.addEventListener("input", () => {
-        const len = motivationInput.value.length;
-        motivationCounter.textContent = `${len} / 600 karakter`;
-      });
-    }
-
-    // Clear inline errors on input change
-    oprecForm.querySelectorAll("input, select, textarea").forEach((el) => {
-      const clearTarget = el.id === "batch" ? "major" : el.id;
-      el.addEventListener("input", () => clearFieldError(clearTarget));
-      el.addEventListener("change", () => clearFieldError(clearTarget));
-    });
-
-    oprecForm.addEventListener("reset", () => {
-      oprecForm.querySelectorAll(".error-msg").forEach((el) => (el.textContent = ""));
-      oprecForm.querySelectorAll(".has-error").forEach((el) => el.classList.remove("has-error"));
-      if (motivationCounter) motivationCounter.textContent = "0 / 600 karakter";
-    });
-
-    oprecForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-
-      const fieldsToCheck = [
-        "fullName",
-        "nim",
-        "faculty",
-        "major",
-        "email",
-        "whatsapp",
-        "deptChoice1",
-        "deptChoice2",
-        "driveLink",
-        "motivation",
-        "commitment",
-      ];
-      fieldsToCheck.forEach(clearFieldError);
-
-      const fullName = document.getElementById("fullName").value.trim();
-      const nim = document.getElementById("nim").value.trim().toUpperCase();
-      const faculty = document.getElementById("faculty").value;
-      const major = document.getElementById("major").value.trim();
-      const batch = document.getElementById("batch").value;
-      const email = document.getElementById("email").value.trim();
-      const whatsapp = document.getElementById("whatsapp").value.trim();
-      const dept1 = deptChoice1.value;
-      const dept2 = deptChoice2.value;
-      const driveLink = document.getElementById("driveLink").value.trim();
-      const experience = document.getElementById("experience").value.trim();
-      const motivation = motivationInput.value.trim();
-      const commitment = document.getElementById("commitment").checked;
-
-      let firstInvalidId = null;
-      const fail = (id, msg) => {
-        setFieldError(id, msg);
-        if (!firstInvalidId) firstInvalidId = id;
-      };
-
-      if (fullName.length < 3) fail("fullName", "Nama lengkap minimal 3 karakter.");
-      if (!/^[A-Za-z0-9]{6,15}$/.test(nim)) fail("nim", "Masukkan NIM yang valid (6–15 karakter alfanumerik).");
-      if (!faculty) fail("faculty", "Pilih fakultas asal terlebih dahulu.");
-      if (major.length < 2 || !batch) fail("major", "Isi Program Studi dan pilih Angkatan.");
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail("email", "Format email tidak valid.");
-      if (!/^(\+62|62|0)8[1-9][0-9]{7,11}$/.test(whatsapp.replace(/[\s-]/g, ""))) {
-        fail("whatsapp", "Nomor WhatsApp harus valid (contoh: 081234567890).");
-      }
-      if (!dept1) fail("deptChoice1", "Pilih minimal Departemen Pilihan 1.");
-      if (dept2 && dept2 === dept1) {
-        fail("deptChoice2", "Pilihan Departemen 2 tidak boleh sama dengan Pilihan 1.");
-      }
-      try {
-        const parsed = new URL(driveLink);
-        if (!["http:", "https:"].includes(parsed.protocol)) {
-          throw new Error("Invalid protocol");
-        }
-      } catch {
-        fail("driveLink", "Masukkan tautan URL yang valid (diawali https://).");
-      }
-      if (motivation.length < 50) {
-        fail("motivation", `Motivasi minimal 50 karakter (saat ini ${motivation.length} karakter).`);
-      }
-      if (!commitment) {
-        fail("commitment", "Kamu harus menyetujui pernyataan komitmen pengurus.");
-      }
-
-      if (firstInvalidId) {
-        const target = document.getElementById(firstInvalidId);
-        if (target) {
-          target.scrollIntoView({ behavior: "smooth", block: "center" });
-          target.focus({ preventScroll: true });
-        }
-        showToast("Periksa kembali beberapa isian formulir yang belum sesuai.");
-        return;
-      }
-
-      const record = {
-        code: generateRegistrationCode(),
-        fullName,
-        nim,
-        faculty,
-        major,
-        batch,
-        email,
-        whatsapp,
-        dept1,
-        dept2,
-        driveLink,
-        experience,
-        motivation,
-        status: "Menunggu Verifikasi Administrasi",
-        submittedAt: new Date().toISOString(),
-      };
-
-      saveSubmission(record);
-      oprecForm.reset();
-      showReceiptModal(record);
-      showToast("Pendaftaran berhasil dikirim!");
+    iframe.addEventListener("load", () => {
+      skeleton.classList.add("is-loaded");
+      setTimeout(() => {
+        skeleton.style.display = "none";
+      }, 350);
     });
   }
 
   /* ------------------------------------------------------------------------
-     11. Initialize App
+     Initialization
      ------------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
-    loadSubmissions();
     initCountdown();
     initNavigation();
     initTimeline();
-    initDepartments();
+    initDepartmentActions();
     initAccordion();
     initModals();
-    initForm();
+    initGoogleFormIframe();
   });
 })();
