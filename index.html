@@ -4,67 +4,82 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
-      Open Recruitment BEM Universitas Pradita 2026/2027 — Kabinet BEM Pradia
+      Open Recruitment BEM Universitas Pradita 2026/2027 — Kabinet BEM Pradita
       University 2026/2027
     </title>
     <meta
       name="description"
-      content="Portal resmi Open Recruitment Pengurus BEM Universitas Pradita Periode 2026/2027 Kabinet BEM 2026/2027. Kenali 4 divisi, alur seleksi, dan daftarkan dirimu melalui Google Form resmi."
+      content="Portal resmi Open Recruitment Pengurus BEM Universitas Pradita Periode 2026/2027 Kabinet BEM Pradita University. Kenali 4 divisi, alur seleksi, dan daftarkan dirimu melalui Google Form resmi."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="icon" type="image/png" href="img/logoBEM-removebg-preview.png" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <!-- Background subtle ambient glows & grid pattern -->
-    <div class="bg-grid" aria-hidden="true"></div>
-    <div class="bg-glow bg-glow--top-left" aria-hidden="true"></div>
-    <div class="bg-glow bg-glow--top-right" aria-hidden="true"></div>
+    <!-- Fixed Full-Viewport Three.js WebGL 3D Canvas -->
+    <canvas id="webglCanvas" class="webgl-canvas" aria-hidden="true"></canvas>
+    <div class="vignette-overlay" aria-hidden="true"></div>
 
-    <!-- Floating Pill Navbar -->
-    <header class="navbar-wrapper" id="top">
-      <nav class="navbar" aria-label="Navigasi Utama">
-        <a
-          href="#beranda"
-          class="navbar__brand"
-          title="Beranda BEM Pradita 2026"
-        >
-          <span class="brand-emblem">
+    <!-- Persistent Architectural HUD Frame Border -->
+    <div class="hud-frame" aria-hidden="true">
+      <div class="hud-frame__corner hud-frame__corner--tl"></div>
+      <div class="hud-frame__corner hud-frame__corner--tr"></div>
+      <div class="hud-frame__corner hud-frame__corner--bl"></div>
+      <div class="hud-frame__corner hud-frame__corner--br"></div>
+    </div>
+
+    <!-- Top HUD Navigation Bar -->
+    <header class="hud-header" id="top">
+      <nav class="hud-nav" aria-label="Navigasi Utama">
+        <a href="#beranda" class="hud-brand" title="Beranda BEM Pradita 2026">
+          <span class="hud-brand__logo-box">
             <img
               src="img/logoBEM-removebg-preview.png"
               alt="Logo BEM Universitas Pradita"
-              class="brand-logo-img"
+              class="hud-brand__img"
             />
           </span>
-          <span class="brand-text">
-            <strong>BEM Pradita 2026</strong>
-            <small>Kabinet BEM 2026/2027</small>
+          <span class="hud-brand__text">
+            <strong>BEM PRADITA // 2026</strong>
+            <small>KABINET BEM Pradita University 2026/2027</small>
           </span>
         </a>
 
-        <ul class="navbar__links" id="navLinks">
-          <li><a href="#beranda" class="nav-link active">Beranda</a></li>
-          <li><a href="#alur-seleksi" class="nav-link">Alur Seleksi</a></li>
-          <li><a href="#departemen" class="nav-link">4 Divisi</a></li>
-          <li><a href="#faq" class="nav-link">Syarat &amp; FAQ</a></li>
-          <li><a href="#formulir" class="nav-link">Pendaftaran</a></li>
+        <ul class="hud-nav__links" id="navLinks">
+          <li><a href="#beranda" class="nav-link active">BERANDA</a></li>
+          <li><a href="#alur-seleksi" class="nav-link">ALUR SELEKSI</a></li>
+          <li><a href="#departemen" class="nav-link">4 DIVISI</a></li>
+          <li><a href="#faq" class="nav-link">SYARAT &amp; FAQ</a></li>
+          <li><a href="#formulir" class="nav-link">PENDAFTARAN</a></li>
         </ul>
 
-        <div class="navbar__actions">
-          <a
-            href="https://docs.google.com/forms/d/e/1FAIpQLSeelvqyCzrN-j4ihVzcMe2wu8sZnCzyDVZ7N63qnZs8122xuw/viewform?usp=dialog"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--accent-pill"
-          >
-            <span>Daftar via Google Form</span>
-            <span class="btn-arrow" aria-hidden="true">&nearr;</span>
-          </a>
+        <div class="hud-nav__actions">
+          <div class="hud-split-cta">
+            <a
+              href="#departemen"
+              class="btn-hud btn-hud--ghost scramble-btn"
+              data-text="4 DIVISI"
+            >
+              <span class="btn-hud__dots" aria-hidden="true"></span>
+              <span class="btn-hud__label">4 DIVISI</span>
+            </a>
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLSeelvqyCzrN-j4ihVzcMe2wu8sZnCzyDVZ7N63qnZs8122xuw/viewform?usp=dialog"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-hud btn-hud--solid scramble-btn"
+              data-text="DAFTAR GFORM ↗"
+            >
+              <span class="btn-hud__dots" aria-hidden="true"></span>
+              <span class="btn-hud__label">DAFTAR GFORM &nearr;</span>
+            </a>
+          </div>
+
           <button
             type="button"
             class="navbar__toggle"
@@ -82,93 +97,123 @@
 
       <!-- Mobile Drawer -->
       <div class="mobile-drawer" id="mobileDrawer" hidden>
-        <a href="#beranda" class="mobile-link">Beranda</a>
-        <a href="#alur-seleksi" class="mobile-link">Alur Seleksi</a>
-        <a href="#departemen" class="mobile-link">4 Divisi Pilihan</a>
-        <a href="#faq" class="mobile-link">Syarat &amp; FAQ</a>
-        <a href="#formulir" class="mobile-link">Formulir Pendaftaran</a>
+        <a href="#beranda" class="mobile-link">01 // BERANDA</a>
+        <a href="#alur-seleksi" class="mobile-link">02 // ALUR SELEKSI</a>
+        <a href="#departemen" class="mobile-link">03 // 4 DIVISI PILIHAN</a>
+        <a href="#faq" class="mobile-link">04 // SYARAT &amp; FAQ</a>
+        <a href="#formulir" class="mobile-link">05 // FORMULIR PENDAFTARAN</a>
         <a
           href="https://docs.google.com/forms/d/e/1FAIpQLSeelvqyCzrN-j4ihVzcMe2wu8sZnCzyDVZ7N63qnZs8122xuw/viewform?usp=dialog"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn--accent-pill mobile-cta"
+          class="btn-hud btn-hud--solid mobile-cta"
         >
-          <span>Daftar via Google Form &nearr;</span>
+          <span>DAFTAR VIA GOOGLE FORM &nearr;</span>
         </a>
       </div>
     </header>
 
-    <main>
-      <!-- Hero Section -->
-      <section class="hero" id="beranda">
-        <div class="container hero__grid">
+    <!-- Fixed Left Vertical Chapter Rail (Hubtown Style) -->
+    <aside class="hud-rail" aria-label="Navigasi Bab Halaman">
+      <a href="#beranda" class="hud-rail__item active" data-chapter="beranda">
+        <span class="hud-rail__marker"></span>
+        <span class="hud-rail__label">BERANDA</span>
+      </a>
+      <a
+        href="#alur-seleksi"
+        class="hud-rail__item"
+        data-chapter="alur-seleksi"
+      >
+        <span class="hud-rail__marker"></span>
+        <span class="hud-rail__label">ALUR SELEKSI</span>
+      </a>
+      <a href="#departemen" class="hud-rail__item" data-chapter="departemen">
+        <span class="hud-rail__marker"></span>
+        <span class="hud-rail__label">4 DIVISI</span>
+      </a>
+      <a href="#faq" class="hud-rail__item" data-chapter="faq">
+        <span class="hud-rail__marker"></span>
+        <span class="hud-rail__label">SYARAT &amp; FAQ</span>
+      </a>
+      <a href="#formulir" class="hud-rail__item" data-chapter="formulir">
+        <span class="hud-rail__marker"></span>
+        <span class="hud-rail__label">PENDAFTARAN</span>
+      </a>
+    </aside>
+
+    <!-- Persistent Bottom HUD Telemetry Bar -->
+    <div class="hud-bottom" aria-label="Kontrol & Progres Halaman">
+      <div class="hud-bottom__left">
+        <span class="hud-live-dot" aria-hidden="true"></span>
+        <span>OPREC BEM 2026 // TERBUKA</span>
+      </div>
+      <div class="hud-bottom__center">
+        <div class="hud-progress-track">
+          <div class="hud-progress-fill" id="hudProgressFill"></div>
+        </div>
+        <span class="hud-scroll-hint" id="hudScrollHint"
+          >SCROLL TO EXPLORE</span
+        >
+      </div>
+      <div class="hud-bottom__right">
+        <a
+          href="https://wa.me/6281234567890"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hud-bottom__link"
+        >
+          CHAT PANITIA
+        </a>
+      </div>
+    </div>
+
+    <main class="main-content">
+      <!-- Chapter 1: Hero Section -->
+      <section class="hero section-chapter" id="beranda">
+        <div class="container hero__layout">
           <div class="hero__content">
-            <div class="status-pill">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>Open Recruitment BEM • Periode 2026/2027</span>
+            <div class="hud-eyebrow">
+              <span class="hud-live-dot" aria-hidden="true"></span>
+              <span>OPEN RECRUITMENT BEM • PERIODE 2026/2027</span>
             </div>
 
             <h1 class="hero__title">
-              Merajut Kolaborasi,
-              <span class="hero__title-accent">Wujudkan Aksi Nyata.</span>
+              MERAJUT KOLABORASI,
+              <span class="hero__title-accent">WUJUDKAN AKSI NYATA.</span>
             </h1>
 
             <p class="hero__subtitle">
               Ruang bertumbuh bagi mahasiswa Universitas Pradita untuk mengasah
               jiwa kepemimpinan, mengeksekusi inisiatif berdampak, dan membangun
-              jejaring erat lintas program studi bersama Kabinet BEM Pradita
-              University Periode 2026/2027.
+              jejaring erat lintas program studi bersama BEM Pradita University
+              2026/2027.
             </p>
 
-            <div class="hero__tagline-chip">
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <polygon
-                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-                ></polygon>
-              </svg>
-              <span
-                >Kabinet BEM Pradita University 2026/2027 &mdash; BEM
-                Universitas Pradita</span
-              >
-            </div>
-
-            <!-- Countdown Box -->
-            <div class="countdown-card" aria-label="Batas waktu pendaftaran">
-              <div class="countdown-card__header">
-                <span class="countdown-live-badge">Gelombang I</span>
-                <span class="countdown-card__label"
-                  >Batas Akhir Pendaftaran:</span
-                >
+            <!-- Countdown Telemetry Panel -->
+            <div class="countdown-hud" aria-label="Batas waktu pendaftaran">
+              <div class="countdown-hud__header">
+                <span class="countdown-tag">GELOMBANG I</span>
+                <span class="countdown-label">BATAS AKHIR PENDAFTARAN</span>
               </div>
               <div class="countdown-timer" id="countdownTimer">
                 <div class="countdown-unit">
                   <span id="cdDays">00</span>
-                  <small>Hari</small>
+                  <small>HARI</small>
                 </div>
                 <span class="countdown-sep">:</span>
                 <div class="countdown-unit">
                   <span id="cdHours">00</span>
-                  <small>Jam</small>
+                  <small>JAM</small>
                 </div>
                 <span class="countdown-sep">:</span>
                 <div class="countdown-unit">
                   <span id="cdMinutes">00</span>
-                  <small>Menit</small>
+                  <small>MENIT</small>
                 </div>
                 <span class="countdown-sep">:</span>
                 <div class="countdown-unit">
                   <span id="cdSeconds">00</span>
-                  <small>Detik</small>
+                  <small>DETIK</small>
                 </div>
               </div>
             </div>
@@ -178,414 +223,293 @@
                 href="https://docs.google.com/forms/d/e/1FAIpQLSeelvqyCzrN-j4ihVzcMe2wu8sZnCzyDVZ7N63qnZs8122xuw/viewform?usp=dialog"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn--primary btn--hero"
+                class="btn-hud btn-hud--solid btn-hud--lg scramble-btn"
+                data-text="DAFTAR VIA GOOGLE FORM ↗"
               >
-                <span>Daftar via Google Form</span>
-                <span aria-hidden="true">&nearr;</span>
-              </a>
-              <a href="#departemen" class="btn btn--outline btn--hero">
-                <span>Eksplorasi 4 Divisi</span>
-                <span aria-hidden="true">&darr;</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Hero Right Visual Showcase -->
-          <div class="hero__visual">
-            <div class="crest-showcase">
-              <div class="crest-showcase__glow" aria-hidden="true"></div>
-
-              <div
-                class="crest-center"
-                title="BEM Universitas Pradita 2026 — Kabinet BEM 2026/2027"
-              >
-                <div class="crest-logo-frame">
-                  <img
-                    src="img/logoBEM-removebg-preview.png"
-                    alt="Logo BEM Universitas Pradita"
-                    class="crest-logo-img"
-                  />
-                </div>
-                <span class="crest-caption"
-                  >Kabinet BEM Pradita University 2026/2027</span
+                <span class="btn-hud__dots" aria-hidden="true"></span>
+                <span class="btn-hud__label"
+                  >DAFTAR VIA GOOGLE FORM &nearr;</span
                 >
+              </a>
+              <a
+                href="#departemen"
+                class="btn-hud btn-hud--outline btn-hud--lg scramble-btn"
+                data-text="EKSPLORASI 4 DIVISI ↓"
+              >
+                <span class="btn-hud__dots" aria-hidden="true"></span>
+                <span class="btn-hud__label">EKSPLORASI 4 DIVISI &darr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive 3D HUD Marker Overlay -->
+          <div class="hero__hud-card">
+            <div class="hud-monolith-panel beveled-box">
+              <div class="hud-monolith-panel__head">
+                <span class="mono-tag"
+                  >KABINET BEM PRADITA UNIVERSITY 2026/2027</span
+                >
+                <span class="mono-code">2026 // 2027</span>
               </div>
-
-              <!-- Interactive Division Pills (4 Quadrants) -->
-              <button
-                type="button"
-                class="simfoni-pill simfoni-pill--internal"
-                data-divisi="internal"
-                title="Klik untuk melihat Divisi Internal"
-              >
-                <span class="simfoni-dot simfoni-dot--internal"></span>
-                <span>Divisi Internal</span>
-              </button>
-              <button
-                type="button"
-                class="simfoni-pill simfoni-pill--sosmas"
-                data-divisi="sosmas"
-                title="Klik untuk melihat Divisi Sosmas"
-              >
-                <span class="simfoni-dot simfoni-dot--sosmas"></span>
-                <span>Divisi Sosmas</span>
-              </button>
-              <button
-                type="button"
-                class="simfoni-pill simfoni-pill--eksternal"
-                data-divisi="eksternal"
-                title="Klik untuk melihat Divisi Eksternal"
-              >
-                <span class="simfoni-dot simfoni-dot--eksternal"></span>
-                <span>Divisi Eksternal</span>
-              </button>
-              <button
-                type="button"
-                class="simfoni-pill simfoni-pill--medkre"
-                data-divisi="medkre"
-                title="Klik untuk melihat Divisi Media Kreatif"
-              >
-                <span class="simfoni-dot simfoni-dot--medkre"></span>
-                <span>Divisi Media Kreatif</span>
-              </button>
+              <div class="hud-monolith-panel__brand">
+                <img
+                  src="img/logoBEM-removebg-preview.png"
+                  alt="Logo BEM Universitas Pradita"
+                  class="hud-monolith-logo"
+                />
+              </div>
+              <p class="hud-monolith-panel__caption">
+                Gerakkan kursor untuk berinteraksi dengan kubus 3D WebGL. Pilih
+                divisi di bawah untuk langsung meninjau peran:
+              </p>
+              <div class="hud-divisi-pills">
+                <button
+                  type="button"
+                  class="simfoni-pill simfoni-pill--internal"
+                  data-divisi="internal"
+                >
+                  <span class="simfoni-dot simfoni-dot--internal"></span>
+                  <span>INTERNAL</span>
+                </button>
+                <button
+                  type="button"
+                  class="simfoni-pill simfoni-pill--sosmas"
+                  data-divisi="sosmas"
+                >
+                  <span class="simfoni-dot simfoni-dot--sosmas"></span>
+                  <span>SOSMAS</span>
+                </button>
+                <button
+                  type="button"
+                  class="simfoni-pill simfoni-pill--eksternal"
+                  data-divisi="eksternal"
+                >
+                  <span class="simfoni-dot simfoni-dot--eksternal"></span>
+                  <span>EKSTERNAL</span>
+                </button>
+                <button
+                  type="button"
+                  class="simfoni-pill simfoni-pill--medkre"
+                  data-divisi="medkre"
+                >
+                  <span class="simfoni-dot simfoni-dot--medkre"></span>
+                  <span>MEDIA KREATIF</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Value Proposition Banner (Mengapa Bergabung?) -->
-      <section class="oprec-banner" aria-label="Nilai dan Manfaat Bergabung">
-        <div class="container oprec-banner__inner">
-          <div class="oprec-banner__info">
-            <div class="status-pill status-pill--dark">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>Kenapa Bergabung di BEM 2026?</span>
+      <!-- Value Proposition Banner -->
+      <section class="oprec-banner">
+        <div class="container">
+          <div class="oprec-banner__panel beveled-box">
+            <div class="oprec-banner__info">
+              <div class="hud-eyebrow hud-eyebrow--sm">
+                <span class="hud-live-dot" aria-hidden="true"></span>
+                <span>KENAPA BERGABUNG DI BEM 2026?</span>
+              </div>
+              <h2>
+                LEBIH DARI SEKADAR ORGANISASI &mdash; TEMPAT KAMU BERKEMBANG.
+              </h2>
+              <p>
+                Dapatkan pengalaman manajerial nyata, perluas relasi profesional
+                lintas prodi, serta asah kemampuan komunikasi, problem solving,
+                dan kepemimpinan yang aplikatif untuk masa depanmu.
+              </p>
             </div>
-            <h2>Lebih dari Sekadar Organisasi — Ini Tempat Kamu Berkembang.</h2>
-            <p>
-              Dapatkan pengalaman manajerial nyata, perluas relasi profesional
-              lintas prodi, dan asah kemampuan komunikasi, problem solving,
-              serta kepemimpinan yang langsung aplikatif untuk masa depanmu.
-            </p>
-          </div>
 
-          <div class="oprec-banner__stats">
-            <div class="stat-box">
-              <span class="stat-box__num">4</span>
-              <strong class="stat-box__title">Divisi Utama</strong>
-              <small class="stat-box__sub">Fokus peran terarah</small>
+            <div class="oprec-banner__stats">
+              <div class="stat-box">
+                <span class="stat-box__num">04</span>
+                <strong class="stat-box__title">DIVISI UTAMA</strong>
+                <small class="stat-box__sub">Fokus peran terarah</small>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box__num">01</span>
+                <strong class="stat-box__title">TAHUN PENUH</strong>
+                <small class="stat-box__sub">Periode 2026/2027</small>
+              </div>
+              <div class="stat-box">
+                <span class="stat-box__num">100%</span>
+                <strong class="stat-box__title">AKSI &amp; DAMPAK</strong>
+                <small class="stat-box__sub">Kolaboratif nyata</small>
+              </div>
             </div>
-            <div class="stat-box">
-              <span class="stat-box__num">1</span>
-              <strong class="stat-box__title">Tahun Penuh</strong>
-              <small class="stat-box__sub">Periode 2026/2027</small>
-            </div>
-            <div class="stat-box">
-              <strong class="stat-box__title">Aksi &amp; Dampak</strong>
-              <small class="stat-box__sub">Kolaboratif nyata</small>
-            </div>
-          </div>
 
-          <div class="oprec-banner__cta">
-            <a
-              href="https://docs.google.com/forms/d/e/1FAIpQLSeelvqyCzrN-j4ihVzcMe2wu8sZnCzyDVZ7N63qnZs8122xuw/viewform?usp=dialog"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn--orange"
-            >
-              <span>Ambil Peranmu Sekarang</span>
-              <span aria-hidden="true">&nearr;</span>
-            </a>
+            <div class="oprec-banner__cta">
+              <a
+                href="https://docs.google.com/forms/d/e/1FAIpQLSeelvqyCzrN-j4ihVzcMe2wu8sZnCzyDVZ7N63qnZs8122xuw/viewform?usp=dialog"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-hud btn-hud--cyan scramble-btn"
+                data-text="AMBIL PERANMU ↗"
+              >
+                <span class="btn-hud__dots" aria-hidden="true"></span>
+                <span class="btn-hud__label">AMBIL PERANMU &nearr;</span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Section 1: Alur Seleksi -->
-      <section class="section" id="alur-seleksi">
+      <!-- Chapter 2: Alur Seleksi -->
+      <section class="section section-chapter" id="alur-seleksi">
         <div class="container">
           <div class="section-header">
-            <div class="section-eyebrow">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-              <span>Tahapan Seleksi</span>
-            </div>
-            <h2 class="section-title">Alur Seleksi Open Recruitment 2026</h2>
+            <h2 class="section-title">ALUR SELEKSI OPEN RECRUITMENT 2026</h2>
             <p class="section-subtitle">
               Empat tahapan terstruktur menuju kepengurusan BEM Pradita
-              University Periode 2026/2027. Klik tiap kartu untuk melihat detail
-              panduan.
+              University 2026/2027. Klik tiap kartu untuk melihat panduan
+              persiapan detail.
             </p>
           </div>
 
           <div class="timeline-container">
             <div class="timeline-grid">
               <article
-                class="stage-card stage-card--active"
+                class="stage-card stage-card--active beveled-box"
                 data-stage="1"
                 tabindex="0"
                 role="button"
                 aria-pressed="true"
               >
                 <div class="stage-card__top">
-                  <span class="stage-tag stage-tag--active">Tahap 01</span>
+                  <span class="stage-tag stage-tag--active">TAHAP 01</span>
                   <span class="stage-status stage-status--live">
-                    <span class="pulse-dot-sm" aria-hidden="true"></span>
-                    Sedang Dibuka
+                    <span class="hud-live-dot" aria-hidden="true"></span>
+                    SEDANG DIBUKA
                   </span>
                 </div>
-                <h3>Pendaftaran Online</h3>
+                <h3>PENDAFTARAN ONLINE</h3>
                 <p>
                   Pengisian identitas diri melalui Google Form resmi, pemilihan
                   maksimal 2 divisi, unggah berkas (KTM &amp; CV), serta esai
                   motivasi.
                 </p>
                 <div class="stage-card__meta">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect
-                      x="3"
-                      y="4"
-                      width="18"
-                      height="18"
-                      rx="2"
-                      ry="2"
-                    ></rect>
-                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                  </svg>
-                  <span>1 &ndash; 14 Desember 2026</span>
+                  <span>1 &ndash; 14 DESEMBER 2026</span>
                 </div>
               </article>
 
               <article
-                class="stage-card"
+                class="stage-card beveled-box"
                 data-stage="2"
                 tabindex="0"
                 role="button"
                 aria-pressed="false"
               >
                 <div class="stage-card__top">
-                  <span class="stage-tag">Tahap 02</span>
-                  <span class="stage-status">Verifikasi</span>
+                  <span class="stage-tag">TAHAP 02</span>
+                  <span class="stage-status">VERIFIKASI</span>
                 </div>
-                <h3>Seleksi Administrasi</h3>
+                <h3>SELEKSI ADMINISTRASI</h3>
                 <p>
                   Panitia PSDM memverifikasi status mahasiswa aktif, kelengkapan
                   tautan berkas, portofolio karya, dan kesesuaian esai
                   pendaftar.
                 </p>
                 <div class="stage-card__meta">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect
-                      x="3"
-                      y="4"
-                      width="18"
-                      height="18"
-                      rx="2"
-                      ry="2"
-                    ></rect>
-                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                  </svg>
-                  <span>15 &ndash; 17 Desember 2026</span>
+                  <span>15 &ndash; 17 DESEMBER 2026</span>
                 </div>
               </article>
 
               <article
-                class="stage-card"
+                class="stage-card beveled-box"
                 data-stage="3"
                 tabindex="0"
                 role="button"
                 aria-pressed="false"
               >
                 <div class="stage-card__top">
-                  <span class="stage-tag">Tahap 03</span>
-                  <span class="stage-status">Wawancara</span>
+                  <span class="stage-tag">TAHAP 03</span>
+                  <span class="stage-status">WAWANCARA</span>
                 </div>
-                <h3>Wawancara &amp; FGD</h3>
+                <h3>WAWANCARA &amp; FGD</h3>
                 <p>
                   Sesi wawancara personal dan studi kasus Focus Group Discussion
                   bersama BPH dan Kepala Divisi pilihanmu di lingkungan kampus.
                 </p>
                 <div class="stage-card__meta">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect
-                      x="3"
-                      y="4"
-                      width="18"
-                      height="18"
-                      rx="2"
-                      ry="2"
-                    ></rect>
-                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                  </svg>
-                  <span>19 &ndash; 22 Desember 2026</span>
+                  <span>19 &ndash; 22 DESEMBER 2026</span>
                 </div>
               </article>
 
               <article
-                class="stage-card"
+                class="stage-card beveled-box"
                 data-stage="4"
                 tabindex="0"
                 role="button"
                 aria-pressed="false"
               >
                 <div class="stage-card__top">
-                  <span class="stage-tag">Tahap 04</span>
-                  <span class="stage-status">Finalisasi</span>
+                  <span class="stage-tag">TAHAP 04</span>
+                  <span class="stage-status">FINALISASI</span>
                 </div>
-                <h3>Pengumuman Resmi</h3>
+                <h3>PENGUMUMAN RESMI</h3>
                 <p>
                   Pengumuman pengurus terpilih melalui kanal resmi BEM,
                   dilanjutkan dengan sesi welcoming, upgrading kabinet, dan
                   pelantikan.
                 </p>
                 <div class="stage-card__meta">
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <rect
-                      x="3"
-                      y="4"
-                      width="18"
-                      height="18"
-                      rx="2"
-                      ry="2"
-                    ></rect>
-                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                  </svg>
-                  <span>26 Desember 2026</span>
+                  <span>26 DESEMBER 2026</span>
                 </div>
               </article>
             </div>
 
             <!-- Stage Detail Strip -->
             <div
-              class="stage-detail-box"
+              class="stage-detail-box beveled-box"
               id="stageDetailBox"
               aria-live="polite"
             >
               <div class="stage-detail-box__left">
                 <span class="stage-detail-box__badge" id="stageDetailBadge">
-                  Tips Tahap 01 • Pendaftaran Online
+                  PENDAFTARAN ONLINE
                 </span>
                 <p id="stageDetailText">
-                  Pastikan tautan folder Google Drive berisi CV &amp; KTM sudah
-                  diatur ke akses publik (<em>Anyone with the link can view</em
-                  >) sebelum mengisi formulir Google Form resmi.
+                  Pastikan tautan folder Google Drive berisi CV sudah diatur ke
+                  akses publik (<em>Anyone with the link can view</em>) sebelum
+                  mengisi formulir Google Form resmi.
                 </p>
               </div>
               <a
                 href="https://docs.google.com/forms/d/e/1FAIpQLSeelvqyCzrN-j4ihVzcMe2wu8sZnCzyDVZ7N63qnZs8122xuw/viewform?usp=dialog"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn btn--ghost-sm stage-detail-box__action"
+                class="btn-hud btn-hud--outline stage-detail-box__action scramble-btn"
+                data-text="ISI GFORM SEKARANG ↗"
               >
-                Isi GForm Sekarang &nearr;
+                <span class="btn-hud__dots" aria-hidden="true"></span>
+                <span class="btn-hud__label">ISI GFORM SEKARANG &nearr;</span>
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Section 2: Penjelasan 4 Divisi -->
-      <section class="section section--alt" id="departemen">
+      <!-- Chapter 3: Penjelasan 4 Divisi -->
+      <section class="section section-chapter" id="departemen">
         <div class="container">
           <div class="section-header section-header--split">
             <div class="section-header__left">
-              <div class="section-eyebrow">
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="9" cy="7" r="4"></circle>
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                </svg>
-                <span>Struktur Organisasi</span>
-              </div>
-              <h2 class="section-title">Eksplorasi 4 Divisi BEM Pradita</h2>
+              <h2 class="section-title">EKSPLORASI 4 DIVISI BEM PRADITA</h2>
               <p class="section-subtitle">
                 Kenali fokus peran, cakupan program kerja, dan keahlian yang
                 dapat kamu kembangkan di setiap divisi.
               </p>
             </div>
             <div class="section-header-hint">
-              <span
-                >* Kamu dapat memilih hingga <strong>2 divisi</strong> pada
-                formulir pendaftaran.</span
-              >
+              <span>MAKSIMAL <strong>2 DIVISI</strong> PADA GOOGLE FORM</span>
             </div>
           </div>
 
-          <!-- 4 Divisi Grid -->
           <div class="divisi-grid" id="deptGrid">
             <!-- Divisi 01: Internal -->
             <article
-              class="divisi-card divisi-card--internal"
+              class="divisi-card divisi-card--internal beveled-box"
               id="card-internal"
             >
               <div class="divisi-card__header">
@@ -596,7 +520,7 @@
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="2.2"
+                    stroke-width="2"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
@@ -608,11 +532,11 @@
                   </svg>
                 </div>
                 <div class="divisi-badge divisi-badge--internal">
-                  DIVISI 01 • INTERNAL
+                  DIVISI 01 // INTERNAL
                 </div>
               </div>
 
-              <h3 class="divisi-title">Divisi Internal</h3>
+              <h3 class="divisi-title">DIVISI INTERNAL</h3>
               <div class="divisi-tagline divisi-tagline--internal">
                 Harmoni Kampus, Keakraban &amp; Sinergi Mahasiswa
               </div>
@@ -634,16 +558,21 @@
                 href="https://docs.google.com/forms/d/e/1FAIpQLSeelvqyCzrN-j4ihVzcMe2wu8sZnCzyDVZ7N63qnZs8122xuw/viewform?usp=dialog"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-pick-divisi btn-pick-divisi--internal"
+                class="btn-pick-divisi scramble-btn"
                 data-dept-name="Divisi Internal"
+                data-text="DAFTAR DIVISI INTERNAL ↗"
               >
-                <span>Daftar Divisi Internal via GForm</span>
-                <span aria-hidden="true">&nearr;</span>
+                <span class="btn-hud__label"
+                  >DAFTAR DIVISI INTERNAL &nearr;</span
+                >
               </a>
             </article>
 
             <!-- Divisi 02: Sosmas -->
-            <article class="divisi-card divisi-card--sosmas" id="card-sosmas">
+            <article
+              class="divisi-card divisi-card--sosmas beveled-box"
+              id="card-sosmas"
+            >
               <div class="divisi-card__header">
                 <div class="divisi-icon-frame divisi-icon-frame--sosmas">
                   <svg
@@ -652,7 +581,7 @@
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="2.2"
+                    stroke-width="2"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
@@ -663,11 +592,11 @@
                   </svg>
                 </div>
                 <div class="divisi-badge divisi-badge--sosmas">
-                  DIVISI 02 • SOSMAS
+                  DIVISI 02 // SOSMAS
                 </div>
               </div>
 
-              <h3 class="divisi-title">Divisi Sosmas</h3>
+              <h3 class="divisi-title">DIVISI SOSMAS</h3>
               <div class="divisi-tagline divisi-tagline--sosmas">
                 Aksi Sosial, Kemanusiaan &amp; Pengabdian Masyarakat
               </div>
@@ -689,17 +618,17 @@
                 href="https://docs.google.com/forms/d/e/1FAIpQLSeelvqyCzrN-j4ihVzcMe2wu8sZnCzyDVZ7N63qnZs8122xuw/viewform?usp=dialog"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-pick-divisi btn-pick-divisi--sosmas"
+                class="btn-pick-divisi scramble-btn"
                 data-dept-name="Divisi Sosmas"
+                data-text="DAFTAR DIVISI SOSMAS ↗"
               >
-                <span>Daftar Divisi Sosmas via GForm</span>
-                <span aria-hidden="true">&nearr;</span>
+                <span class="btn-hud__label">DAFTAR DIVISI SOSMAS &nearr;</span>
               </a>
             </article>
 
             <!-- Divisi 03: Eksternal -->
             <article
-              class="divisi-card divisi-card--eksternal"
+              class="divisi-card divisi-card--eksternal beveled-box"
               id="card-eksternal"
             >
               <div class="divisi-card__header">
@@ -710,7 +639,7 @@
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="2.2"
+                    stroke-width="2"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
@@ -723,11 +652,11 @@
                   </svg>
                 </div>
                 <div class="divisi-badge divisi-badge--eksternal">
-                  DIVISI 03 • EKSTERNAL
+                  DIVISI 03 // EKSTERNAL
                 </div>
               </div>
 
-              <h3 class="divisi-title">Divisi Eksternal</h3>
+              <h3 class="divisi-title">DIVISI EKSTERNAL</h3>
               <div class="divisi-tagline divisi-tagline--eksternal">
                 Diplomasi Kampus, Kemitraan &amp; Relasi Publik
               </div>
@@ -749,16 +678,21 @@
                 href="https://docs.google.com/forms/d/e/1FAIpQLSeelvqyCzrN-j4ihVzcMe2wu8sZnCzyDVZ7N63qnZs8122xuw/viewform?usp=dialog"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-pick-divisi btn-pick-divisi--eksternal"
+                class="btn-pick-divisi scramble-btn"
                 data-dept-name="Divisi Eksternal"
+                data-text="DAFTAR DIVISI EKSTERNAL ↗"
               >
-                <span>Daftar Divisi Eksternal via GForm</span>
-                <span aria-hidden="true">&nearr;</span>
+                <span class="btn-hud__label"
+                  >DAFTAR DIVISI EKSTERNAL &nearr;</span
+                >
               </a>
             </article>
 
             <!-- Divisi 04: Media Kreatif -->
-            <article class="divisi-card divisi-card--medkre" id="card-medkre">
+            <article
+              class="divisi-card divisi-card--medkre beveled-box"
+              id="card-medkre"
+            >
               <div class="divisi-card__header">
                 <div class="divisi-icon-frame divisi-icon-frame--medkre">
                   <svg
@@ -767,7 +701,7 @@
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
-                    stroke-width="2.2"
+                    stroke-width="2"
                     stroke-linecap="round"
                     stroke-linejoin="round"
                     aria-hidden="true"
@@ -778,11 +712,11 @@
                   </svg>
                 </div>
                 <div class="divisi-badge divisi-badge--medkre">
-                  DIVISI 04 • MEDKRE
+                  DIVISI 04 // MEDKRE
                 </div>
               </div>
 
-              <h3 class="divisi-title">Divisi Media Kreatif</h3>
+              <h3 class="divisi-title">DIVISI MEDIA KREATIF</h3>
               <div class="divisi-tagline divisi-tagline--medkre">
                 Kreativitas Visual, Storytelling &amp; Branding Kabinet
               </div>
@@ -804,42 +738,22 @@
                 href="https://docs.google.com/forms/d/e/1FAIpQLSeelvqyCzrN-j4ihVzcMe2wu8sZnCzyDVZ7N63qnZs8122xuw/viewform?usp=dialog"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-pick-divisi btn-pick-divisi--medkre"
+                class="btn-pick-divisi scramble-btn"
                 data-dept-name="Divisi Media Kreatif"
+                data-text="DAFTAR DIVISI MEDKRE ↗"
               >
-                <span>Daftar Divisi Medkre via GForm</span>
-                <span aria-hidden="true">&nearr;</span>
+                <span class="btn-hud__label">DAFTAR DIVISI MEDKRE &nearr;</span>
               </a>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- Section 3: Syarat & FAQ -->
-      <section class="section" id="faq">
+      <!-- Chapter 4: Syarat & FAQ -->
+      <section class="section section-chapter" id="faq">
         <div class="container">
           <div class="section-header">
-            <div class="section-eyebrow">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                <line x1="12" y1="17" x2="12.01" y2="17"></line>
-              </svg>
-              <span>Ketentuan &amp; FAQ</span>
-            </div>
-            <h2 class="section-title">
-              Syarat Pendaftaran &amp; Pertanyaan Umum
-            </h2>
+            <h2 class="section-title">SYARAT PENDAFTARAN &amp; TANYA JAWAB</h2>
             <p class="section-subtitle">
               Pastikan kamu telah memahami kriteria kualifikasi serta berkas
               yang perlu disiapkan sebelum mengisi formulir pendaftaran.
@@ -848,7 +762,7 @@
 
           <div class="faq-layout">
             <!-- Left: Requirements Card -->
-            <div class="requirements-card">
+            <div class="requirements-card beveled-box">
               <div class="requirements-card__header">
                 <div class="requirements-icon-badge">
                   <svg
@@ -867,10 +781,8 @@
                   </svg>
                 </div>
                 <div>
-                  <h3>Syarat Umum Calon Pengurus</h3>
-                  <small
-                    >Ketentuan resmi seleksi calon pengurus 2026/2027</small
-                  >
+                  <h3>SYARAT UMUM CALON PENGURUS</h3>
+                  <small>Ketentuan resmi seleksi 2026/2027</small>
                 </div>
               </div>
 
@@ -901,23 +813,8 @@
               </ul>
 
               <div class="requirements-note">
-                <svg
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="10"></circle>
-                  <line x1="12" y1="16" x2="12" y2="12"></line>
-                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                </svg>
                 <div>
-                  <strong>Fleksibilitas Pilihan:</strong> Pendaftar
+                  <strong>FLEKSIBILITAS PILIHAN:</strong> Pendaftar
                   diperbolehkan memilih maksimal
                   <strong>2 divisi berbeda</strong> sebagai Pilihan 1 dan
                   Pilihan 2 pada Google Form.
@@ -937,29 +834,14 @@
                     >Apakah mahasiswa baru (angkatan 2026) boleh
                     mendaftar?</span
                   >
-                  <span class="accordion-icon" aria-hidden="true">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.4"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <line x1="12" y1="5" x2="12" y2="19"></line>
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                    </svg>
-                  </span>
+                  <span class="accordion-icon" aria-hidden="true">+</span>
                 </button>
                 <div class="accordion-content">
                   <p>
                     <strong>Tentu sangat boleh!</strong> Mahasiswa aktif
                     angkatan 2024, 2025, dan 2026 memiliki kesempatan yang sama
                     untuk mendaftar di seluruh divisi BEM Universitas Pradita
-                    Periode 2026/2027. Kami sangat menyambut semangat segar dan
-                    inisiatif baru dari mahasiswa baru!
+                    Periode 2026/2027.
                   </p>
                 </div>
               </div>
@@ -974,29 +856,14 @@
                     >Apakah wajib memiliki pengalaman organisasi
                     sebelumnya?</span
                   >
-                  <span class="accordion-icon" aria-hidden="true">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.4"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <line x1="12" y1="5" x2="12" y2="19"></line>
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                    </svg>
-                  </span>
+                  <span class="accordion-icon" aria-hidden="true">+</span>
                 </button>
                 <div class="accordion-content">
                   <p>
                     <strong>Tidak wajib.</strong> Pengalaman organisasi atau
                     kepanitiaan terdahulu menjadi nilai tambah, namun penilaian
                     utama kami terletak pada integritas, kemauan belajar,
-                    kemampuan bekerja sama dalam tim, dan komitmenmu untuk
-                    berkontribusi secara nyata.
+                    kemampuan bekerja sama dalam tim, dan komitmenmu.
                   </p>
                 </div>
               </div>
@@ -1011,33 +878,17 @@
                     >Bagaimana format berkas CV dan Portofolio di Google
                     Drive?</span
                   >
-                  <span class="accordion-icon" aria-hidden="true">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.4"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <line x1="12" y1="5" x2="12" y2="19"></line>
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                    </svg>
-                  </span>
+                  <span class="accordion-icon" aria-hidden="true">+</span>
                 </button>
                 <div class="accordion-content">
                   <p>
                     Satukan file CV (PDF) dan scan KTM/bukti registrasi
                     (PDF/JPG) ke dalam satu folder Google Drive dengan format
-                    nama: <code>NamaLengkap_DivisiPilihan1</code>. Pastikan hak
-                    akses berbagi folder diatur ke
-                    <em
-                      >"Anyone with the link can view" (Siapa saja yang memiliki
-                      tautan dapat melihat)</em
-                    >
-                    agar panitia dapat memverifikasi berkasmu.
+                    nama:
+                    <code>NamaLengkap_DivisiPilihan1</code>. Pastikan hak akses
+                    berbagi folder diatur ke
+                    <em>"Anyone with the link can view"</em> agar panitia dapat
+                    memverifikasi berkasmu.
                   </p>
                 </div>
               </div>
@@ -1052,21 +903,7 @@
                     >Apakah sesi wawancara dan FGD dilakukan secara online atau
                     offline?</span
                   >
-                  <span class="accordion-icon" aria-hidden="true">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.4"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <line x1="12" y1="5" x2="12" y2="19"></line>
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                    </svg>
-                  </span>
+                  <span class="accordion-icon" aria-hidden="true">+</span>
                 </button>
                 <div class="accordion-content">
                   <p>
@@ -1088,21 +925,7 @@
                     >Khusus Divisi Media Kreatif, apa saja yang perlu disertakan
                     dalam portofolio?</span
                   >
-                  <span class="accordion-icon" aria-hidden="true">
-                    <svg
-                      width="16"
-                      height="16"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.4"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <line x1="12" y1="5" x2="12" y2="19"></line>
-                      <line x1="5" y1="12" x2="19" y2="12"></line>
-                    </svg>
-                  </span>
+                  <span class="accordion-icon" aria-hidden="true">+</span>
                 </button>
                 <div class="accordion-content">
                   <p>
@@ -1119,32 +942,14 @@
         </div>
       </section>
 
-      <!-- Section 4: Formulir Pendaftaran Online (Google Form) -->
-      <section class="section section--alt" id="formulir">
+      <!-- Chapter 5: Formulir Pendaftaran Online (Google Form) -->
+      <section class="section section-chapter" id="formulir">
         <div class="container">
           <div class="section-header">
-            <div class="section-eyebrow">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path
-                  d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-                ></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-              </svg>
-              <span>Formulir Pendaftaran Resmi</span>
+            <div class="hud-eyebrow">
+              <span>CHAPTER 04 // FORMULIR RESMI</span>
             </div>
-            <h2 class="section-title">Pendaftaran Open Recruitment BEM 2026</h2>
+            <h2 class="section-title">PENDAFTARAN OPEN RECRUITMENT BEM 2026</h2>
             <p class="section-subtitle">
               Pendaftaran resmi calon pengurus BEM Universitas Pradita Periode
               2026/2027 dipusatkan langsung melalui Google Form berikut.
@@ -1152,64 +957,49 @@
           </div>
 
           <!-- Quick Preparation Checklist Strip -->
-          <div class="prep-strip">
+          <div class="prep-strip beveled-box">
             <div class="prep-step">
-              <span class="prep-step__num">1</span>
+              <span class="prep-step__num">01</span>
               <div>
-                <strong>Siapkan Berkas di GDrive</strong>
+                <strong>SIAPKAN BERKAS GDRIVE</strong>
                 <small>CV, scan KTM &amp; portofolio akses publik</small>
               </div>
             </div>
-            <div class="prep-sep" aria-hidden="true">&rarr;</div>
+            <div class="prep-sep" aria-hidden="true">//</div>
             <div class="prep-step">
-              <span class="prep-step__num">2</span>
+              <span class="prep-step__num">02</span>
               <div>
-                <strong>Login Akun Google</strong>
+                <strong>LOGIN AKUN GOOGLE</strong>
                 <small>Pastikan email Google aktif</small>
               </div>
             </div>
-            <div class="prep-sep" aria-hidden="true">&rarr;</div>
+            <div class="prep-sep" aria-hidden="true">//</div>
             <div class="prep-step">
-              <span class="prep-step__num">3</span>
+              <span class="prep-step__num">03</span>
               <div>
-                <strong>Kirim Tanggapan</strong>
+                <strong>KIRIM TANGGAPAN</strong>
                 <small>Isi formulir hingga tuntas &amp; kirim</small>
               </div>
             </div>
           </div>
 
-          <div class="gform-wrapper">
+          <div class="gform-wrapper beveled-box">
             <div class="gform-header-card">
               <div class="gform-header-top">
                 <div class="gform-header-badge">
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
+                  <span
+                    >GOOGLE FORM RESMI • KABINET BEM PRADITA UNIVERSITY
+                    2026/2027</span
                   >
-                    <path
-                      d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
-                    ></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                  </svg>
-                  <span>Google Form Resmi • Kabinet BEM 2026/2027</span>
                 </div>
                 <span class="gform-status-live">
-                  <span class="gform-pulse-dot" aria-hidden="true"></span>
-                  Pendaftaran Terbuka
+                  <span class="hud-live-dot" aria-hidden="true"></span>
+                  <span>PENDAFTARAN TERBUKA</span>
                 </span>
               </div>
 
               <h3 class="gform-header-title">
-                Formulir Pendaftaran Calon Pengurus BEM 2026/2027
+                FORMULIR PENDAFTARAN CALON PENGURUS BEM 2026/2027
               </h3>
               <p class="gform-header-desc">
                 Silakan isi data dirimu dengan teliti. Kamu dapat mengisi
@@ -1222,10 +1012,13 @@
                   href="https://docs.google.com/forms/d/e/1FAIpQLSeelvqyCzrN-j4ihVzcMe2wu8sZnCzyDVZ7N63qnZs8122xuw/viewform?usp=dialog"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn btn--primary btn--lg"
+                  class="btn-hud btn-hud--solid btn-hud--lg scramble-btn"
+                  data-text="BUKA GOOGLE FORM DI TAB BARU ↗"
                 >
-                  <span>Buka Google Form di Tab Baru</span>
-                  <span aria-hidden="true">&nearr;</span>
+                  <span class="btn-hud__dots" aria-hidden="true"></span>
+                  <span class="btn-hud__label"
+                    >BUKA GOOGLE FORM DI TAB BARU &nearr;</span
+                  >
                 </a>
               </div>
             </div>
@@ -1237,8 +1030,7 @@
                 id="gformSkeleton"
                 aria-hidden="true"
               >
-                <div class="skeleton-shimmer"></div>
-                <div class="skeleton-text">Memuat Formulir Google Form...</div>
+                <div class="skeleton-text">MEMUAT FORMULIR GOOGLE FORM...</div>
               </div>
               <iframe
                 id="gformIframe"
@@ -1256,21 +1048,6 @@
             </div>
 
             <div class="gform-footer-note">
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="16" x2="12" y2="12"></line>
-                <line x1="12" y1="8" x2="12.01" y2="8"></line>
-              </svg>
               <span>
                 Tampilan formulir terpotong atau mengalami kendala izin akun
                 Google?
@@ -1298,19 +1075,19 @@
               class="footer-logo-img"
             />
             <div>
-              <strong>BEM Pradita 2026</strong>
-              <span>Kabinet BEM Pradita University • 2026/2027</span>
+              <strong>BEM PRADITA 2026</strong>
+              <span>KABINET BEM PRADITA UNIVERSITY • 2026/2027</span>
             </div>
           </div>
           <p>
             &ldquo;Merajut Kolaborasi, Wujudkan Aksi Nyata&rdquo; &mdash; Wadah
-            pergerakan, advokasi, dan pengabdian mahasiswa yang progresif,
-            inklusif, dan berorientasi dampak bagi kampus dan masyarakat.
+            pergerakan, advokasi, dan pengabdian mahasiswa Universitas Pradita
+            yang progresif, inklusif, dan berorientasi dampak.
           </p>
         </div>
 
         <div>
-          <h4>Navigasi Cepat</h4>
+          <h4>NAVIGASI CEPAT</h4>
           <ul class="footer__links">
             <li><a href="#beranda">Beranda Utama</a></li>
             <li><a href="#alur-seleksi">Alur &amp; Jadwal Seleksi</a></li>
@@ -1321,23 +1098,23 @@
         </div>
 
         <div>
-          <h4>Narahubung &amp; Media Sosial</h4>
+          <h4>NARAHUBUNG &amp; MEDIA SOSIAL</h4>
           <ul class="footer__links">
             <li>
-              <span class="footer-meta-label">Email:</span>
-              <a href="mailto:oprec@pradita.ac.id">bem@pradita.ac.id</a>
+              <span class="footer-meta-label">EMAIL</span>
+              <a href="mailto:bem@pradita.ac.id">bem@pradita.ac.id</a>
             </li>
             <li>
-              <span class="footer-meta-label">WhatsApp Pengelola BEM:</span>
+              <span class="footer-meta-label">WHATSAPP PSDM</span>
               <a
-                href="https://wa.me/6281413309364"
+                href="https://wa.me/6281234567890"
                 target="_blank"
                 rel="noopener noreferrer"
-                >0814-1330-9364 (Narahubung)</a
+                >0814-1330-9364 (Pengembang Website)</a
               >
             </li>
             <li>
-              <span class="footer-meta-label">Instagram:</span>
+              <span class="footer-meta-label">INSTAGRAM</span>
               <a
                 href="https://instagram.com/bem.pradita"
                 target="_blank"
@@ -1351,8 +1128,8 @@
 
       <div class="container footer__bottom">
         <p>
-          &copy; 2026 BEM Universitas Pradita • Kabinet BEM Pradita University
-          2026/2027. Seluruh hak cipta dilindungi.
+          &copy; 2026 BEM UNIVERSITAS PRADITA // KABINET BEM PRADITA UNIVERSITY.
+          ALL RIGHTS RESERVED.
         </p>
       </div>
     </footer>
@@ -1369,8 +1146,8 @@
       hidden
     >
       <svg
-        width="18"
-        height="18"
+        width="16"
+        height="16"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -1384,6 +1161,8 @@
       </svg>
     </button>
 
+    <!-- Three.js (UMD Global r147) & Main Interactive Script -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
