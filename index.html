@@ -19,8 +19,55 @@
     />
     <link rel="icon" type="image/png" href="img/logoBEM-removebg-preview.png" />
     <link rel="stylesheet" href="styles.css" />
+    <noscript>
+      <style>
+        .preloader {
+          display: none !important;
+        }
+      </style>
+    </noscript>
   </head>
   <body>
+    <!-- Hubtown-Inspired Architectural Preloader -->
+    <div
+      class="preloader"
+      id="preloader"
+      role="status"
+      aria-live="polite"
+      aria-label="Memuat portal Open Recruitment BEM Pradita 2026"
+    >
+      <div class="preloader__grid" aria-hidden="true"></div>
+      <div class="preloader__center">
+        <div class="preloader__progress" id="preloaderProgress">0%</div>
+
+        <div class="preloader__stage">
+          <div class="preloader__flash" aria-hidden="true"></div>
+          <div class="preloader__brackets" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="preloader__logo-frame">
+            <img
+              src="img/logoBEM-removebg-preview.png"
+              alt="Logo BEM Universitas Pradita"
+              class="preloader__logo"
+              decoding="sync"
+            />
+          </div>
+        </div>
+
+        <div class="preloader__status" id="preloaderStatus">LOADING CONTENT</div>
+
+        <div class="preloader__ready" id="preloaderReady" aria-hidden="true">
+          <div class="preloader__ready-line">
+            <span>100% LOADED</span>
+          </div>
+          <div class="preloader__ready-line preloader__ready-line--delay">
+            <span>READY TO EXPLORE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Fixed Full-Viewport Three.js WebGL 3D Canvas -->
     <canvas id="webglCanvas" class="webgl-canvas" aria-hidden="true"></canvas>
     <div class="vignette-overlay" aria-hidden="true"></div>
@@ -157,7 +204,7 @@
       </div>
       <div class="hud-bottom__right">
         <a
-          href="https://wa.me/6281234567890"
+          href="https://wa.me/621413309364"
           target="_blank"
           rel="noopener noreferrer"
           class="hud-bottom__link"

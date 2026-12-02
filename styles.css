@@ -71,6 +71,294 @@ body {
   display: none !important;
 }
 
+body.is-loading {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Hubtown-Inspired Architectural Preloader
+   ========================================================================== */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 45%, #071936 0%, var(--bg-void) 72%);
+  transition: opacity 0.65s cubic-bezier(0.2, 0.9, 0.3, 1),
+    visibility 0.65s ease;
+}
+
+.preloader.is-leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader.is-leaving .preloader__center {
+  transform: scale(1.04);
+  transition: transform 0.65s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.preloader__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(circle at 50% 50%, #000 25%, transparent 80%);
+}
+
+.preloader__center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.preloader__progress {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--cyan-glow);
+  margin-bottom: 1.15rem;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 12px rgba(0, 212, 255, 0.45);
+}
+
+.preloader__stage {
+  position: relative;
+  width: 248px;
+  height: 152px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preloader__flash {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  background-color: var(--text-primary);
+  box-shadow: 0 0 18px var(--cyan-glow);
+  transform: translate(-50%, -50%) scale(0);
+  z-index: 3;
+  animation: preloaderFlash 0.65s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.preloader__brackets {
+  position: absolute;
+  inset: -8px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transform: scale(0.75);
+  animation: preloaderBrackets 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) 0.25s forwards;
+}
+
+.preloader__brackets span {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--cyan-glow);
+  border-style: solid;
+}
+
+.preloader__brackets span:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+
+.preloader__brackets span:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+}
+
+.preloader__brackets span:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
+}
+
+.preloader__brackets span:nth-child(4) {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+}
+
+.preloader__logo-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.35rem;
+  background: linear-gradient(145deg, #f5f8ff 0%, #dde7ff 100%);
+  border: 1px solid rgba(0, 212, 255, 0.55);
+  box-shadow:
+    0 0 38px rgba(0, 212, 255, 0.22),
+    inset 0 0 16px rgba(255, 255, 255, 0.75);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+  opacity: 0;
+  transform: scale(0.88);
+  animation: preloaderLogoReveal 0.65s cubic-bezier(0.2, 0.9, 0.3, 1) 0.32s forwards;
+}
+
+.preloader__logo {
+  width: 172px;
+  max-width: 86%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: contrast(1.06) saturate(1.08);
+}
+
+.preloader__status {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--text-primary);
+  margin-top: 1.15rem;
+  text-transform: uppercase;
+  transition: opacity 0.25s ease;
+}
+
+.preloader.is-ready .preloader__status {
+  opacity: 0;
+}
+
+.preloader__ready {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: -0.95rem;
+  min-height: 2.3rem;
+  pointer-events: none;
+}
+
+.preloader__ready-line {
+  position: relative;
+  overflow: hidden;
+  padding: 0.15rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--bg-void);
+  opacity: 0;
+}
+
+.preloader__ready-line::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--text-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.preloader__ready-line span {
+  position: relative;
+  z-index: 1;
+}
+
+.preloader.is-ready .preloader__ready-line {
+  opacity: 1;
+}
+
+.preloader.is-ready .preloader__ready-line::before {
+  animation: preloaderWipe 0.38s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+
+.preloader.is-ready .preloader__ready-line--delay::before {
+  animation-delay: 0.12s;
+}
+
+@keyframes preloaderFlash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.6);
+  }
+  70% {
+    opacity: 1;
+    width: 140px;
+    height: 2px;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    width: 248px;
+    height: 2px;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes preloaderBrackets {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes preloaderLogoReveal {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes preloaderWipe {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .preloader__stage {
+    width: 204px;
+    height: 128px;
+  }
+
+  .preloader__logo {
+    width: 144px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader__flash,
+  .preloader__brackets,
+  .preloader__logo-frame,
+  .preloader__ready-line::before {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+
 /* ==========================================================================
    Fixed Three.js WebGL Canvas & Atmospheric Vignette
    ========================================================================== */

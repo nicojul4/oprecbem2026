@@ -94,6 +94,73 @@
   let toastTimeout = null;
 
   /* ------------------------------------------------------------------------
+     2B. Hubtown-Inspired Preloader Controller
+     ------------------------------------------------------------------------ */
+  function initPreloader() {
+    const preloader = document.getElementById("preloader");
+    const progressEl = document.getElementById("preloaderProgress");
+    if (!preloader || !progressEl) return;
+
+    document.body.classList.add("is-loading");
+
+    let pageLoaded = document.readyState === "complete";
+    window.addEventListener(
+      "load",
+      () => {
+        pageLoaded = true;
+      },
+      { once: true }
+    );
+
+    const minDuration = 1250;
+    const maxWaitDuration = 2800;
+    const startTime = performance.now();
+    let progress = 0;
+    let finished = false;
+
+    function completePreloader() {
+      if (finished) return;
+      finished = true;
+      progressEl.textContent = "100%";
+      preloader.classList.add("is-ready");
+
+      setTimeout(() => {
+        preloader.classList.add("is-leaving");
+        document.body.classList.remove("is-loading");
+        setTimeout(() => {
+          preloader.remove();
+        }, 700);
+      }, 520);
+    }
+
+    function step(now) {
+      const elapsed = now - startTime;
+      const canFinish =
+        (pageLoaded && elapsed >= minDuration) || elapsed >= maxWaitDuration;
+
+      const target = canFinish
+        ? 100
+        : Math.min(92, (elapsed / minDuration) * 92);
+
+      progress += (target - progress) * 0.16;
+      if (canFinish && progress > 99.2) {
+        progress = 100;
+      }
+
+      progressEl.textContent = `${Math.round(progress)}%`;
+
+      if (progress >= 100 && canFinish) {
+        completePreloader();
+        return;
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  /* ------------------------------------------------------------------------
      3. Helper Utilities
      ------------------------------------------------------------------------ */
   function showToast(message) {
@@ -920,6 +987,7 @@
      Initialization
      ------------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
+    initPreloader();
     initWebGLScene();
     initScrambleButtons();
     initCountdown();
