@@ -1036,18 +1036,32 @@ a {
 
 .hud-monolith-panel__brand {
   display: flex;
+  align-items: center;
   justify-content: center;
-  padding: 1.15rem 1rem;
-  background: radial-gradient(circle, rgba(213, 224, 255, 0.24) 0%, rgba(2, 10, 24, 0.32) 72%);
-  border: 1px solid var(--hud-border);
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  padding: 0.75rem 1.25rem;
+  background: #f5f6f7;
+  border: 1px solid rgba(0, 212, 255, 0.45);
+  box-shadow:
+    0 0 28px rgba(0, 212, 255, 0.14),
+    inset 0 0 14px rgba(0, 119, 255, 0.08);
+  clip-path: polygon(
+    0 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
+  overflow: hidden;
 }
 
 .hud-monolith-logo {
-  width: 156px;
+  width: 196px;
+  max-width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.78)) brightness(1.08);
+  object-fit: contain;
+  filter: contrast(1.05) saturate(1.06);
 }
 
 .hud-monolith-panel__caption {
