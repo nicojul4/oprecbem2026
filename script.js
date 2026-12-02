@@ -24,7 +24,7 @@
     },
     4: {
       badge: "INFO TAHAP 04 // PENGUMUMAN RESMI",
-      text: "Peserta yang lolos akan dihubungi lewat WhatsApp resmi panitia serta diumumkan di portal ini dan Instagram @bem.pradita sebelum agenda Welcoming & Upgrading.",
+      text: "Peserta yang lolos akan dihubungi lewat WhatsApp resmi panitia serta diumumkan di portal ini dan Instagram @bempradita sebelum agenda Welcoming & Upgrading.",
     },
   };
 
