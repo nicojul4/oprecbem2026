@@ -28,6 +28,49 @@
     },
   };
 
+  const SELECTION_STAGES = [
+    {
+      stage: 1,
+      end: new Date("2026-12-05T23:59:59+07:00").getTime(),
+      countdownTag: "GELOMBANG I",
+      countdownLabel: "BATAS AKHIR PENDAFTARAN",
+      liveStatus: "SEDANG DIBUKA",
+      doneStatus: "DITUTUP",
+      upcomingStatus: "PENDAFTARAN",
+      hudStatus: "OPREC BEM 2026 // TERBUKA",
+    },
+    {
+      stage: 2,
+      end: new Date("2026-12-17T23:59:59+07:00").getTime(),
+      countdownTag: "TAHAP 02",
+      countdownLabel: "BATAS SELEKSI ADMINISTRASI",
+      liveStatus: "SEDANG BERLANGSUNG",
+      doneStatus: "SELESAI",
+      upcomingStatus: "VERIFIKASI",
+      hudStatus: "OPREC BEM 2026 // SELEKSI ADMINISTRASI",
+    },
+    {
+      stage: 3,
+      end: new Date("2026-12-22T23:59:59+07:00").getTime(),
+      countdownTag: "TAHAP 03",
+      countdownLabel: "BATAS WAWANCARA & FGD",
+      liveStatus: "SEDANG BERLANGSUNG",
+      doneStatus: "SELESAI",
+      upcomingStatus: "WAWANCARA",
+      hudStatus: "OPREC BEM 2026 // WAWANCARA & FGD",
+    },
+    {
+      stage: 4,
+      end: new Date("2026-12-26T23:59:59+07:00").getTime(),
+      countdownTag: "TAHAP 04",
+      countdownLabel: "BATAS PENGUMUMAN RESMI",
+      liveStatus: "SEDANG BERLANGSUNG",
+      doneStatus: "SELESAI",
+      upcomingStatus: "FINALISASI",
+      hudStatus: "OPREC BEM 2026 // PENGUMUMAN RESMI",
+    },
+  ];
+
   /* ------------------------------------------------------------------------
      2. DOM Element References
      ------------------------------------------------------------------------ */
@@ -37,6 +80,10 @@
   const railItems = document.querySelectorAll(".hud-rail__item");
   const hudProgressFill = document.getElementById("hudProgressFill");
   const hudScrollHint = document.getElementById("hudScrollHint");
+  const hudBottomStatus = document.getElementById("hudBottomStatus");
+  const hudBottomDot = document.getElementById("hudBottomDot");
+  const countdownTagEl = document.getElementById("countdownTag");
+  const countdownLabelEl = document.getElementById("countdownLabel");
   const backToTopBtn = document.getElementById("backToTopBtn");
   const toastEl = document.getElementById("toast");
 
@@ -583,8 +630,84 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Countdown Timer
+     6. Automatic Stage Schedule & Countdown Timer
      ------------------------------------------------------------------------ */
+  function activateStageCard(stageNum) {
+    stageCards.forEach((c) => {
+      const isTarget = Number(c.dataset.stage) === stageNum;
+      c.classList.toggle("stage-card--active", isTarget);
+      c.setAttribute("aria-pressed", String(isTarget));
+    });
+
+    const info = STAGE_TIPS[stageNum];
+    if (info && stageDetailBadge && stageDetailText) {
+      stageDetailBadge.textContent = info.badge;
+      stageDetailText.innerHTML = info.text;
+    }
+  }
+
+  function getActiveStageIndex(now) {
+    return SELECTION_STAGES.findIndex((item) => now <= item.end);
+  }
+
+  function renderStageSchedule(activeIdx) {
+    const isFinished = activeIdx === -1;
+    const currentStage = isFinished ? null : SELECTION_STAGES[activeIdx];
+
+    if (countdownTagEl) {
+      countdownTagEl.textContent = isFinished
+        ? "OPREC 2026"
+        : currentStage.countdownTag;
+    }
+    if (countdownLabelEl) {
+      countdownLabelEl.textContent = isFinished
+        ? "SELURUH TAHAPAN SELESAI"
+        : currentStage.countdownLabel;
+    }
+    if (hudBottomStatus) {
+      hudBottomStatus.textContent = isFinished
+        ? "OPREC BEM 2026 // SELESAI"
+        : currentStage.hudStatus;
+    }
+    if (hudBottomDot) {
+      hudBottomDot.hidden = isFinished;
+    }
+
+    stageCards.forEach((card) => {
+      const stageNum = Number(card.dataset.stage);
+      const stageIdx = stageNum - 1;
+      const cfg = SELECTION_STAGES[stageIdx];
+      if (!cfg) return;
+
+      const tagEl = card.querySelector(".stage-tag");
+      const statusEl = card.querySelector(".stage-status");
+      const isLive = !isFinished && stageIdx === activeIdx;
+      const isDone = isFinished || stageIdx < activeIdx;
+
+      if (tagEl) {
+        tagEl.classList.toggle("stage-tag--active", isLive);
+      }
+
+      if (statusEl) {
+        statusEl.classList.remove("stage-status--live", "stage-status--done");
+        if (isLive) {
+          statusEl.classList.add("stage-status--live");
+          statusEl.innerHTML = `<span class="hud-live-dot" aria-hidden="true"></span>${cfg.liveStatus}`;
+        } else if (isDone) {
+          statusEl.classList.add("stage-status--done");
+          statusEl.textContent = cfg.doneStatus;
+        } else {
+          statusEl.textContent = cfg.upcomingStatus;
+        }
+      }
+    });
+
+    const stageToSelect = isFinished
+      ? SELECTION_STAGES[SELECTION_STAGES.length - 1].stage
+      : currentStage.stage;
+    activateStageCard(stageToSelect);
+  }
+
   function initCountdown() {
     const daysEl = document.getElementById("cdDays");
     const hoursEl = document.getElementById("cdHours");
@@ -592,13 +715,22 @@
     const secondsEl = document.getElementById("cdSeconds");
     if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
 
-    let targetDate = new Date("2026-12-14T23:59:59+07:00").getTime();
-    if (Date.now() > targetDate) {
-      targetDate = Date.now() + 14 * 24 * 60 * 60 * 1000;
-    }
+    let lastStageIdx = null;
 
     function tick() {
-      const diff = Math.max(0, targetDate - Date.now());
+      const now = Date.now();
+      const activeIdx = getActiveStageIndex(now);
+      if (activeIdx !== lastStageIdx) {
+        lastStageIdx = activeIdx;
+        renderStageSchedule(activeIdx);
+      }
+
+      const targetDate =
+        activeIdx === -1
+          ? SELECTION_STAGES[SELECTION_STAGES.length - 1].end
+          : SELECTION_STAGES[activeIdx].end;
+
+      const diff = Math.max(0, targetDate - now);
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
       const minutes = Math.floor((diff / (1000 * 60)) % 60);
@@ -715,21 +847,7 @@
      ------------------------------------------------------------------------ */
   function initTimeline() {
     stageCards.forEach((card) => {
-      const activate = () => {
-        stageCards.forEach((c) => {
-          c.classList.remove("stage-card--active");
-          c.setAttribute("aria-pressed", "false");
-        });
-        card.classList.add("stage-card--active");
-        card.setAttribute("aria-pressed", "true");
-
-        const stageNum = Number(card.dataset.stage);
-        const info = STAGE_TIPS[stageNum];
-        if (info && stageDetailBadge && stageDetailText) {
-          stageDetailBadge.textContent = info.badge;
-          stageDetailText.innerHTML = info.text;
-        }
-      };
+      const activate = () => activateStageCard(Number(card.dataset.stage));
 
       card.addEventListener("click", activate);
       card.addEventListener("keydown", (e) => {

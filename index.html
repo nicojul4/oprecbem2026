@@ -144,8 +144,8 @@
     <!-- Persistent Bottom HUD Telemetry Bar -->
     <div class="hud-bottom" aria-label="Kontrol & Progres Halaman">
       <div class="hud-bottom__left">
-        <span class="hud-live-dot" aria-hidden="true"></span>
-        <span>OPREC BEM 2026 // TERBUKA</span>
+        <span class="hud-live-dot" id="hudBottomDot" aria-hidden="true"></span>
+        <span id="hudBottomStatus">OPREC BEM 2026 // TERBUKA</span>
       </div>
       <div class="hud-bottom__center">
         <div class="hud-progress-track">
@@ -192,8 +192,10 @@
             <!-- Countdown Telemetry Panel -->
             <div class="countdown-hud" aria-label="Batas waktu pendaftaran">
               <div class="countdown-hud__header">
-                <span class="countdown-tag">GELOMBANG I</span>
-                <span class="countdown-label">BATAS AKHIR PENDAFTARAN</span>
+                <span class="countdown-tag" id="countdownTag">GELOMBANG I</span>
+                <span class="countdown-label" id="countdownLabel"
+                  >BATAS AKHIR PENDAFTARAN</span
+                >
               </div>
               <div class="countdown-timer" id="countdownTimer">
                 <div class="countdown-unit">
@@ -389,7 +391,7 @@
                   motivasi.
                 </p>
                 <div class="stage-card__meta">
-                  <span>1 &ndash; 14 DESEMBER 2026</span>
+                  <span>30 NOVEMBER &ndash; 5 DESEMBER 2026</span>
                 </div>
               </article>
 
