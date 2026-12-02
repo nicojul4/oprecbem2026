@@ -12,19 +12,19 @@
   const STAGE_TIPS = {
     1: {
       badge: "TIPS TAHAP 01 // PENDAFTARAN ONLINE",
-      text: "Siapkan tautan folder Google Drive berisi CV kreatif & scan KTM/KRS aktif dengan hak akses publik (Anyone with the link can view) sebelum mengirimkan formulir.",
+      text: "Siapkan link folder Google Drive berisi CV kreatif dan scan KTM/KRS aktif dengan akses publik (Anyone with the link can view) sebelum mengirim formulir.",
     },
     2: {
       badge: "INFO TAHAP 02 // SELEKSI ADMINISTRASI",
-      text: "Tim PSDM BEM 2026 akan memverifikasi kesesuaian berkas, keaslian data, dan esai motivasi. Hasil verifikasi diumumkan pada 15–17 Desember 2026.",
+      text: "Tim PSDM BEM 2026 akan mengecek kelengkapan berkas, keaslian data, dan esai motivasimu. Hasilnya diumumkan pada 15–17 Desember 2026.",
     },
     3: {
       badge: "PERSIAPAN TAHAP 03 // WAWANCARA & FGD",
-      text: "Pelajari visi misi BEM Kabinet Kausa Cipta serta fokus divisi pilihanmu. Siapkan gagasan solutif dan tunjukkan komitmen kolaborasi saat sesi FGD.",
+      text: "Pelajari visi misi BEM Kabinet Kausa Cipta dan fokus divisi pilihanmu. Siapkan ide yang konkret dan tunjukkan cara kerjamu saat sesi FGD.",
     },
     4: {
       badge: "INFO TAHAP 04 // PENGUMUMAN RESMI",
-      text: "Kandidat terpilih akan dihubungi melalui WhatsApp resmi panitia dan diumumkan di portal ini serta Instagram @bem.pradita sebelum agenda Welcoming & Upgrading.",
+      text: "Peserta yang lolos akan dihubungi lewat WhatsApp resmi panitia serta diumumkan di portal ini dan Instagram @bem.pradita sebelum agenda Welcoming & Upgrading.",
     },
   };
 
